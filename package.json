@@ -1,0 +1,20 @@
+{
+  "name": "marea-de-chatarra",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "preview": "vite preview",
+    "test": "node --import ./tests/ts-resolve-hook.mjs --test tests/regression.test.ts tests/tandas30.test.ts tests/poligono.test.ts tests/jlab.test.ts tests/combat.test.ts tests/production.test.ts tests/improvements.test.ts"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

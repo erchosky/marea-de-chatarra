@@ -1,0 +1,3005 @@
+{
+ "edificios": [
+  {
+   "id": "Workbench",
+   "nombre": "Mesa de trabajo simple",
+   "descripcion": "Úsala para fabricar objetos básicos.",
+   "max": 1,
+   "dinero": 0,
+   "objetos": [
+    {
+     "id": 361,
+     "nombre": "Madera",
+     "cantidad": 2
+    }
+   ],
+   "requiere_edificios": [
+    "PetHouse"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Fabricar en Mesa de trabajo simple",
+    "Registrar planos",
+    "Desmontar objetos"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_Workbench"
+  },
+  {
+   "id": "WorkbenchAdvance",
+   "nombre": "Mesa de trabajo",
+   "descripcion": "Úsala para fabricar/desmantelar objetos, hacer reparaciones o registrar planos.",
+   "max": 1,
+   "dinero": 0,
+   "objetos": [
+    {
+     "id": 361,
+     "nombre": "Madera",
+     "cantidad": 2
+    }
+   ],
+   "requiere_edificios": [],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Fabricar en Mesa de trabajo",
+    "Registrar planos",
+    "Árbol de habilidades: Mesa de trabajo",
+    "Modificar armas",
+    "Reparar equipo",
+    "Desmontar objetos"
+   ],
+   "misiones_que_lo_piden": [
+    21,
+    28
+   ],
+   "prefab": "Building_WorkbenchAdvance"
+  },
+  {
+   "id": "FoodTable",
+   "nombre": "Mesa del comedor",
+   "descripcion": "Aquí puedes comer tus alimentos.",
+   "max": 1,
+   "dinero": 200,
+   "objetos": [
+    {
+     "id": 361,
+     "nombre": "Madera",
+     "cantidad": 2
+    },
+    {
+     "id": 59,
+     "nombre": "Sartén",
+     "cantidad": 1
+    },
+    {
+     "id": 131,
+     "nombre": "Taza",
+     "cantidad": 1
+    },
+    {
+     "id": 21,
+     "nombre": "Lejía",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "PetHouse"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    930
+   ],
+   "funciones": [
+    "Fabricar en Cocina",
+    "Registrar planos",
+    "Rellena comida +100 y agua +100",
+    "Árbol de habilidades: Habilidades de supervivencia"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_FoodTable"
+  },
+  {
+   "id": "Bathroom",
+   "nombre": "Baño",
+   "descripcion": "Proporciona agua limpia, al menos no está turbia.",
+   "max": 1,
+   "dinero": 100,
+   "objetos": [
+    {
+     "id": 362,
+     "nombre": "Placa de metal",
+     "cantidad": 2
+    },
+    {
+     "id": 21,
+     "nombre": "Lejía",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "PetHouse"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Contenedor: Inodoro",
+    "Rellena comida +0 y agua +50"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_Bathroom"
+  },
+  {
+   "id": "Merchant_Equipment",
+   "nombre": "Tienda de armaduras",
+   "descripcion": "Vende diversos cascos y armaduras.",
+   "max": 1,
+   "dinero": 100,
+   "objetos": [
+    {
+     "id": 335,
+     "nombre": "Tuerca",
+     "cantidad": 2
+    },
+    {
+     "id": 362,
+     "nombre": "Placa de metal",
+     "cantidad": 2
+    },
+    {
+     "id": 333,
+     "nombre": "Bombilla",
+     "cantidad": 1
+    },
+    {
+     "id": 87,
+     "nombre": "Cuerda",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "WorkbenchAdvance"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    27
+   ],
+   "funciones": [
+    "Tienda: Orange",
+    "Da misiones (Orange)"
+   ],
+   "misiones_que_lo_piden": [
+    24
+   ],
+   "prefab": "Building_Merchant_Equipment"
+  },
+  {
+   "id": "Merchant_Normal",
+   "nombre": "Tienda de variedades",
+   "descripcion": "Compra medicinas y productos, o vende objetos por dinero.",
+   "max": 1,
+   "dinero": 100,
+   "objetos": [
+    {
+     "id": 332,
+     "nombre": "Perno",
+     "cantidad": 2
+    },
+    {
+     "id": 335,
+     "nombre": "Tuerca",
+     "cantidad": 2
+    },
+    {
+     "id": 361,
+     "nombre": "Madera",
+     "cantidad": 2
+    },
+    {
+     "id": 334,
+     "nombre": "Lámpara ecológica",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "PetHouse"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Tienda: Máquina expendedora",
+    "Árbol de habilidades: Investigación de planos",
+    "Da misiones (Bob)"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_Merchant_Normal"
+  },
+  {
+   "id": "Merchant_Weapon",
+   "nombre": "Tienda de armas",
+   "descripcion": "Armas, munición, todo lo necesario para matar y saquear.",
+   "max": 1,
+   "dinero": 100,
+   "objetos": [
+    {
+     "id": 332,
+     "nombre": "Perno",
+     "cantidad": 2
+    },
+    {
+     "id": 28,
+     "nombre": "Clavo",
+     "cantidad": 2
+    },
+    {
+     "id": 334,
+     "nombre": "Lámpara ecológica",
+     "cantidad": 1
+    },
+    {
+     "id": 30,
+     "nombre": "MD40",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "WorkbenchAdvance"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    26
+   ],
+   "funciones": [
+    "Tienda: Xavier",
+    "Árbol de habilidades: Investigación de planos",
+    "Da misiones (Xavier)"
+   ],
+   "misiones_que_lo_piden": [
+    -1,
+    23
+   ],
+   "prefab": "Building_Merchant_Weapon"
+  },
+  {
+   "id": "PetHouse",
+   "nombre": "Casa de la mascota (sin nombre oficial)",
+   "descripcion": "",
+   "max": 1,
+   "dinero": 100,
+   "objetos": [
+    {
+     "id": 131,
+     "nombre": "Taza",
+     "cantidad": 6
+    }
+   ],
+   "requiere_edificios": [
+    "PetHouse"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Casa de la mascota"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_PetHouse"
+  },
+  {
+   "id": "PrototypeMachine",
+   "nombre": "Máquina prototipo",
+   "descripcion": "Mejora tus habilidades aquí para aumentar tus habilidades de supervivencia y combate.",
+   "max": 1,
+   "dinero": 100,
+   "objetos": [
+    {
+     "id": 337,
+     "nombre": "Cables",
+     "cantidad": 2
+    },
+    {
+     "id": 338,
+     "nombre": "Unidad de CD",
+     "cantidad": 1
+    },
+    {
+     "id": 298,
+     "nombre": "Disco duro portátil",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "PetHouse"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Contenedor: Consola",
+    "Árbol de habilidades: Mejora física"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_PrototypeMachine"
+  },
+  {
+   "id": "MasterKey",
+   "nombre": "Dispositivo de registro de llaves",
+   "descripcion": "Registra tus llaves para poder abrir las puertas correspondientes.",
+   "max": 1,
+   "dinero": 0,
+   "objetos": [
+    {
+     "id": 339,
+     "nombre": "Placa de circuito",
+     "cantidad": 1
+    },
+    {
+     "id": 338,
+     "nombre": "Unidad de CD",
+     "cantidad": 1
+    },
+    {
+     "id": 362,
+     "nombre": "Placa de metal",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "WorkbenchAdvance"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Registrar llaves maestras"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_MasterKey"
+  },
+  {
+   "id": "MedicStation",
+   "nombre": "Estación médica",
+   "descripcion": "Puedes fabricar algunos suministros médicos.",
+   "max": 1,
+   "dinero": 200,
+   "objetos": [
+    {
+     "id": 88,
+     "nombre": "Montón de medicinas",
+     "cantidad": 2
+    },
+    {
+     "id": 136,
+     "nombre": "Jeringa",
+     "cantidad": 1
+    },
+    {
+     "id": 89,
+     "nombre": "Medicina intravenosa",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "WorkbenchAdvance"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    7
+   ],
+   "funciones": [
+    "Fabricar en Estación médica",
+    "Registrar planos"
+   ],
+   "misiones_que_lo_piden": [
+    30
+   ],
+   "prefab": "Building_MedicStation"
+  },
+  {
+   "id": "TeleportMachine",
+   "nombre": "Teletransportador",
+   "descripcion": "Te permite partir desde más ubicaciones.",
+   "max": 1,
+   "dinero": 500,
+   "objetos": [
+    {
+     "id": 336,
+     "nombre": "Cable de alimentación",
+     "cantidad": 1
+    },
+    {
+     "id": 340,
+     "nombre": "Componentes electrónicos",
+     "cantidad": 1
+    },
+    {
+     "id": 308,
+     "nombre": "Fragmento de núcleo frío",
+     "cantidad": 2
+    },
+    {
+     "id": 298,
+     "nombre": "Disco duro portátil",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    916
+   ],
+   "funciones": [
+    "Elegir mapa de incursión"
+   ],
+   "misiones_que_lo_piden": [
+    33,
+    901
+   ],
+   "prefab": "Building_TeleportMachine"
+  },
+  {
+   "id": "Gem",
+   "nombre": "Gimnasio",
+   "descripcion": "Un lugar para entrenar tu cuerpo y mente... ¿eh?",
+   "max": 1,
+   "dinero": 0,
+   "objetos": [
+    {
+     "id": 362,
+     "nombre": "Placa de metal",
+     "cantidad": 4
+    },
+    {
+     "id": 127,
+     "nombre": "Neumático",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    38
+   ],
+   "funciones": [
+    "Árbol de habilidades: Mejora física",
+    "Tienda: Mud",
+    "Da misiones (Mud)"
+   ],
+   "misiones_que_lo_piden": [
+    39
+   ],
+   "prefab": "Building_Gem"
+  },
+  {
+   "id": "MiningMachine",
+   "nombre": "Minero de Bitcoin",
+   "descripcion": "Minando. Si entiendes lo que digo.",
+   "max": 1,
+   "dinero": 18000,
+   "objetos": [
+    {
+     "id": 330,
+     "nombre": "Archivo de inteligencia",
+     "cantidad": 1
+    },
+    {
+     "id": 65,
+     "nombre": "Radio militar portátil",
+     "cantidad": 1
+    },
+    {
+     "id": 298,
+     "nombre": "Disco duro portátil",
+     "cantidad": 3
+    },
+    {
+     "id": 339,
+     "nombre": "Placa de circuito",
+     "cantidad": 3
+    },
+    {
+     "id": 329,
+     "nombre": "Banco de energía",
+     "cantidad": 3
+    },
+    {
+     "id": 394,
+     "nombre": "Núcleo de computación",
+     "cantidad": 3
+    },
+    {
+     "id": 337,
+     "nombre": "Cables",
+     "cantidad": 4
+    },
+    {
+     "id": 336,
+     "nombre": "Cable de alimentación",
+     "cantidad": 4
+    }
+   ],
+   "requiere_edificios": [
+    "BlackMarket"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Minero de bitcoin"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_MiningMachine"
+  },
+  {
+   "id": "BlackMarket",
+   "nombre": "Punto de contacto del mercado negro",
+   "descripcion": "Se conecta a la red del mercado negro, permitiendo comercios con precios fluctuantes.",
+   "max": 1,
+   "dinero": 5000,
+   "objetos": [
+    {
+     "id": 424,
+     "nombre": "Contactos del mercado negro",
+     "cantidad": 1
+    },
+    {
+     "id": 425,
+     "nombre": "Unidad USB cifrada",
+     "cantidad": 1
+    },
+    {
+     "id": 64,
+     "nombre": "Walkie-Talkie",
+     "cantidad": 1
+    },
+    {
+     "id": 114,
+     "nombre": "Teléfono TOMSUNG",
+     "cantidad": 1
+    },
+    {
+     "id": 63,
+     "nombre": "uPhone",
+     "cantidad": 1
+    },
+    {
+     "id": 336,
+     "nombre": "Cable de alimentación",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "ATM"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Contenedor: Consola",
+    "Árbol de habilidades: Mejora del mercado negro",
+    "Mercado negro (encargos)",
+    "Mercado negro (comprar)"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_BlackMarket"
+  },
+  {
+   "id": "DemoTrophy",
+   "nombre": "Trofeo conmemorativo",
+   "descripcion": "Recuerdo de finalización",
+   "max": 1,
+   "dinero": 10000,
+   "objetos": [
+    {
+     "id": 332,
+     "nombre": "Perno",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "WorkbenchAdvance"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    60
+   ],
+   "funciones": [
+    "Da misiones (Trofeo conmemorativo)"
+   ],
+   "misiones_que_lo_piden": [
+    61
+   ],
+   "prefab": "Building_DemoTrophy"
+  },
+  {
+   "id": "ATM",
+   "nombre": "Cajero automático",
+   "descripcion": "Deposita o retira dinero.",
+   "max": 1,
+   "dinero": 2500,
+   "objetos": [
+    {
+     "id": 113,
+     "nombre": "Radio",
+     "cantidad": 1
+    },
+    {
+     "id": 112,
+     "nombre": "Micrófono",
+     "cantidad": 1
+    },
+    {
+     "id": 8,
+     "nombre": "Batería R6",
+     "cantidad": 2
+    },
+    {
+     "id": 362,
+     "nombre": "Placa de metal",
+     "cantidad": 2
+    },
+    {
+     "id": 337,
+     "nombre": "Cables",
+     "cantidad": 2
+    }
+   ],
+   "requiere_edificios": [
+    "Merchant_Ming"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    47
+   ],
+   "funciones": [
+    "Cajero (banco)"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_ATM"
+  },
+  {
+   "id": "GamingCenter",
+   "nombre": "Máquina arcade",
+   "descripcion": "Un lugar para jugar.",
+   "max": 1,
+   "dinero": 10000,
+   "objetos": [
+    {
+     "id": 361,
+     "nombre": "Madera",
+     "cantidad": 2
+    },
+    {
+     "id": 337,
+     "nombre": "Cables",
+     "cantidad": 2
+    }
+   ],
+   "requiere_edificios": [
+    "PetHouse"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Consola de videojuegos (minijuegos)"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_GamingCenter"
+  },
+  {
+   "id": "Merchant_Ming",
+   "nombre": "Centro tecnológico",
+   "descripcion": "Solo dos escritorios para computadora.",
+   "max": 1,
+   "dinero": 100,
+   "objetos": [
+    {
+     "id": 335,
+     "nombre": "Tuerca",
+     "cantidad": 2
+    },
+    {
+     "id": 28,
+     "nombre": "Clavo",
+     "cantidad": 2
+    },
+    {
+     "id": 362,
+     "nombre": "Placa de metal",
+     "cantidad": 2
+    },
+    {
+     "id": 336,
+     "nombre": "Cable de alimentación",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    916
+   ],
+   "funciones": [
+    "Consola de videojuegos (minijuegos)"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_Merchant_Ming"
+  },
+  {
+   "id": "Kitchen",
+   "nombre": "Cocina",
+   "descripcion": "La cocina de Vogo, donde puedes preparar comidas para restaurar energía e hidratación.",
+   "max": 1,
+   "dinero": 200,
+   "objetos": [
+    {
+     "id": 361,
+     "nombre": "Madera",
+     "cantidad": 2
+    },
+    {
+     "id": 59,
+     "nombre": "Sartén",
+     "cantidad": 1
+    },
+    {
+     "id": 131,
+     "nombre": "Taza",
+     "cantidad": 1
+    },
+    {
+     "id": 21,
+     "nombre": "Lejía",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [
+    "Gem"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    930
+   ],
+   "funciones": [
+    "Rellena comida +100 y agua +100",
+    "Fabricar en Cocina",
+    "Registrar planos",
+    "Árbol de habilidades: Habilidades de supervivencia"
+   ],
+   "misiones_que_lo_piden": [
+    915
+   ],
+   "prefab": "Building_Kitchen"
+  },
+  {
+   "id": "Showcase01",
+   "nombre": "Vitrina",
+   "descripcion": "Se usa para exhibir objetos.",
+   "max": 1,
+   "dinero": 50000,
+   "objetos": [
+    {
+     "id": 361,
+     "nombre": "Madera",
+     "cantidad": 3
+    },
+    {
+     "id": 28,
+     "nombre": "Clavo",
+     "cantidad": 3
+    }
+   ],
+   "requiere_edificios": [
+    "MiningMachine"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    940
+   ],
+   "funciones": [
+    "Vitrina"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_Showcase_01"
+  },
+  {
+   "id": "Showcase_Gun",
+   "nombre": "Exhibidor de armas",
+   "descripcion": "Se usa para exhibir tu colección de armas de fuego.",
+   "max": 1,
+   "dinero": 50000,
+   "objetos": [
+    {
+     "id": 362,
+     "nombre": "Placa de metal",
+     "cantidad": 3
+    },
+    {
+     "id": 332,
+     "nombre": "Perno",
+     "cantidad": 2
+    },
+    {
+     "id": 335,
+     "nombre": "Tuerca",
+     "cantidad": 2
+    }
+   ],
+   "requiere_edificios": [
+    "MiningMachine"
+   ],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    322
+   ],
+   "funciones": [
+    "Vitrina"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_Showcase_Gun"
+  },
+  {
+   "id": "Showcase_FakeDuck_01",
+   "nombre": "Maniquí 1",
+   "descripcion": "Se usa para exhibir tu equipamiento.",
+   "max": 1,
+   "dinero": 25000,
+   "objetos": [
+    {
+     "id": 1165,
+     "nombre": "Cubo azul",
+     "cantidad": 100
+    },
+    {
+     "id": 365,
+     "nombre": "Palo de madera",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    325
+   ],
+   "funciones": [
+    "Vitrina"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_Showcase_FakeDuck_01"
+  },
+  {
+   "id": "Showcase_FakeDuck_02",
+   "nombre": "Maniquí 2",
+   "descripcion": "Se usa para exhibir tu equipamiento.",
+   "max": 1,
+   "dinero": 25000,
+   "objetos": [
+    {
+     "id": 1165,
+     "nombre": "Cubo azul",
+     "cantidad": 100
+    },
+    {
+     "id": 365,
+     "nombre": "Palo de madera",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    325
+   ],
+   "funciones": [
+    "Vitrina"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_Showcase_FakeDuck_02"
+  },
+  {
+   "id": "Showcase_FakeDuck_03",
+   "nombre": "Maniquí 3",
+   "descripcion": "Se usa para exhibir tu equipamiento.",
+   "max": 1,
+   "dinero": 25000,
+   "objetos": [
+    {
+     "id": 1165,
+     "nombre": "Cubo azul",
+     "cantidad": 100
+    },
+    {
+     "id": 365,
+     "nombre": "Palo de madera",
+     "cantidad": 1
+    }
+   ],
+   "requiere_edificios": [],
+   "sustituye_a": [],
+   "requiere_misiones": [
+    325
+   ],
+   "funciones": [
+    "Vitrina"
+   ],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_Showcase_FakeDuck_03"
+  },
+  {
+   "id": "GreenScreen",
+   "nombre": "Pantalla verde",
+   "descripcion": "Sin uso práctico.",
+   "max": 1,
+   "dinero": 30000,
+   "objetos": [
+    {
+     "id": 1170,
+     "nombre": "Fibra orgánica avanzada",
+     "cantidad": 2
+    },
+    {
+     "id": 365,
+     "nombre": "Palo de madera",
+     "cantidad": 2
+    }
+   ],
+   "requiere_edificios": [],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [],
+   "misiones_que_lo_piden": [],
+   "prefab": "Building_GreenScreen"
+  },
+  {
+   "id": "Printer",
+   "nombre": "Impresora 3D",
+   "descripcion": "Impresora 3D con tecnología de IA que imprime objetos básicos al consumir grandes cantidades de tasas de hash.",
+   "max": 1,
+   "dinero": 50000,
+   "objetos": [
+    {
+     "id": 328,
+     "nombre": "Tarjeta gráfica",
+     "cantidad": 5
+    }
+   ],
+   "requiere_edificios": [],
+   "sustituye_a": [],
+   "requiere_misiones": [],
+   "funciones": [
+    "Fabricar en Impresora 3D",
+    "Registrar planos"
+   ],
+   "misiones_que_lo_piden": [
+    622
+   ],
+   "prefab": "Building_Printer"
+  }
+ ],
+ "efectos": [
+  {
+   "prefab": "0001_Buff_Thirsty",
+   "id": 1,
+   "nombre": "Deshidratado",
+   "clave": "Buff_Thirsty",
+   "descripcion": "La deshidratación severa reduce las funciones corporales",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "Sed",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Recuperación de resistencia -70%; Movilidad -20%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1001_Buff_BleedS",
+   "id": 1001,
+   "nombre": "Sangrado",
+   "clave": "Buff_BleedS",
+   "descripcion": "Pérdida continua de PS",
+   "duracion": 25,
+   "niveles_max": 3,
+   "grupo": "Sangrado",
+   "oculto": false,
+   "efectos": [
+    "Cada 1.5 s: daño 1"
+   ],
+   "aplicado_por": [
+    "Gran pez espada"
+   ],
+   "quitado_por": [
+    "Venda",
+    "Botiquín de primeros auxilios (G)",
+    "Botiquín de primeros auxilios",
+    "Botiquín de primeros auxilios (P)",
+    "Inyector de medicamentos hemostáticos"
+   ]
+  },
+  {
+   "prefab": "1002_Buff_BleedUnlimit",
+   "id": 1002,
+   "nombre": "Sangrado",
+   "clave": "Buff_BleedS",
+   "descripcion": "Pérdida continua de PS",
+   "duracion": null,
+   "niveles_max": 5,
+   "grupo": "Sangrado",
+   "oculto": false,
+   "efectos": [
+    "Cada 1.5 s: daño 1"
+   ],
+   "aplicado_por": [],
+   "quitado_por": [
+    "Venda",
+    "Botiquín de primeros auxilios (G)",
+    "Botiquín de primeros auxilios",
+    "Botiquín de primeros auxilios (P)",
+    "Inyector de medicamentos hemostáticos"
+   ]
+  },
+  {
+   "prefab": "1003_Buff_BoneCrack",
+   "id": 1003,
+   "nombre": "Fractura",
+   "clave": "Buff_BoneCrack",
+   "descripcion": "Dolor persistente. Correr causa heridas. Reduce los PS máximos",
+   "duracion": null,
+   "niveles_max": 3,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 0.35 s: aplica Dolor",
+    "Cada 0.5 s si corriendo: daño 1",
+    "Mientras dure: PS máximos -5"
+   ],
+   "aplicado_por": [],
+   "quitado_por": [
+    "Botiquín de primeros auxilios (G)",
+    "Férula",
+    "Férula avanzada",
+    "Kit quirúrgico",
+    "Kit quirúrgico potenciado"
+   ]
+  },
+  {
+   "prefab": "1004_Buff_Wound",
+   "id": 1004,
+   "nombre": "Herida",
+   "clave": "Buff_Wound",
+   "descripcion": "Reduce los PS máximos",
+   "duracion": null,
+   "niveles_max": 3,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: PS máximos -10"
+   ],
+   "aplicado_por": [],
+   "quitado_por": [
+    "Kit quirúrgico",
+    "Kit quirúrgico potenciado"
+   ]
+  },
+  {
+   "prefab": "1011_Buff_AddSpeed",
+   "id": 1011,
+   "nombre": "Acelerar",
+   "clave": "Buff_AddSpeed",
+   "descripcion": "Aumenta la velocidad de movimiento",
+   "duracion": 120,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Velocidad al correr +25%; Velocidad al caminar +25%"
+   ],
+   "aplicado_por": [
+    "Inyector amarillo",
+    "Hongo (15%)"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1012_Buff_InjectorMaxWeight",
+   "id": 1012,
+   "nombre": "Aumento de capacidad de carga",
+   "clave": "Buff_InjectorMaxWeight",
+   "descripcion": "Aumenta la capacidad de carga máxima",
+   "duracion": 240,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Peso máximo +50%"
+   ],
+   "aplicado_por": [
+    "Inyector de carga",
+    "Hongo (15%)"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1013_Buff_InjectorArmor",
+   "id": 1013,
+   "nombre": "Endurecer",
+   "clave": "Buff_InjectorArmor",
+   "descripcion": "Aumenta ligeramente la armadura",
+   "duracion": 120,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Armadura corporal +0.5"
+   ],
+   "aplicado_por": [
+    "Inyector de endurecimiento",
+    "Hongo (15%)"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1014_Buff_InjectorStamina",
+   "id": 1014,
+   "nombre": "Resistencia",
+   "clave": "Buff_InjectorStamina",
+   "descripcion": "Aumenta la recuperación de resistencia y el consumo de hidratación, pero reduce el consumo de resistencia",
+   "duracion": 120,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Recuperación de resistencia +30%; Consumo de resistencia -23%; Tasa de consumo de hidratación +200%"
+   ],
+   "aplicado_por": [
+    "Inyector de resistencia",
+    "Hongo (15%)"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1015_Buff_InjectorMeleeDamage",
+   "id": 1015,
+   "nombre": "Fuerza",
+   "clave": "Buff_InjectorMeleeDamage",
+   "descripcion": "Aumenta el DÑO cuerpo a cuerpo en un 80 %",
+   "duracion": 30,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO cuerpo a cuerpo +0.8"
+   ],
+   "aplicado_por": [
+    "Inyector cuerpo a cuerpo"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1016_Buff_InjectorMeleeDamageDebuff",
+   "id": 1016,
+   "nombre": "Fatiga",
+   "clave": "Buff_InjectorMeleeDamageDebuff",
+   "descripcion": "Reduce el DÑO cuerpo a cuerpo en un 30 %",
+   "duracion": 60,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO cuerpo a cuerpo -0.3"
+   ],
+   "aplicado_por": [
+    "Inyector cuerpo a cuerpo"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1017_Buff_InjectorRecoilControl",
+   "id": 1017,
+   "nombre": "Alas potentes",
+   "clave": "Buff_InjectorRecoilControl",
+   "descripcion": "Mejora el control de retroceso y dispersión",
+   "duracion": 60,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Dispersión del arma -23%; Control de retroceso +30%"
+   ],
+   "aplicado_por": [
+    "Inyector de ala potente"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1018_Buff_HealForWhile",
+   "id": 1018,
+   "nombre": "Curar",
+   "clave": "Buff_Heal",
+   "descripcion": "Regeneración continua de PS",
+   "duracion": 30,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s: cura 2"
+   ],
+   "aplicado_por": [
+    "Inyector de recuperación",
+    "Hongo (15%)"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1019_buff_Injector_BleedResist",
+   "id": 1019,
+   "nombre": "Inmunidad al sangrado",
+   "clave": "Buff_BleedResist",
+   "descripcion": "Eres inmune al sangrado",
+   "duracion": 60,
+   "niveles_max": 1,
+   "grupo": "Sangrado",
+   "oculto": false,
+   "efectos": [
+    "Ocupa el grupo «Sangrado» con prioridad 10: impide los efectos de ese grupo con menos prioridad (inmunidad)"
+   ],
+   "aplicado_por": [
+    "Inyector de medicamentos hemostáticos"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1021_Buff_Weight_Light",
+   "id": 1021,
+   "nombre": "Ágil",
+   "clave": "Buff_Weight_Light",
+   "descripcion": "Lleva poco peso, puede hacer movimientos ágiles",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "Peso",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Velocidad al correr +15%; Velocidad al caminar +15%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1022_Buff_Weight_Heavy",
+   "id": 1022,
+   "nombre": "Pesado",
+   "clave": "Buff_Weight_Heavy",
+   "descripcion": "Los objetos pesados reducen la velocidad de movimiento",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "Peso",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Velocidad al correr -20%; Velocidad al caminar -20%; Tasa de consumo de hidratación +10%; Tasa de consumo de energía +10%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1023_Buff_Weight_SuperHeavy",
+   "id": 1023,
+   "nombre": "Sobrepeso",
+   "clave": "Buff_Weight_SuperHeavy",
+   "descripcion": "Los objetos demasiado pesados reducen la velocidad y aumentan el consumo de hidratación",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "Peso",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Velocidad al correr -40%; Velocidad al caminar -40%; Tasa de consumo de hidratación +25%; Tasa de consumo de energía +25%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1024_Buff_Weight_Overweight",
+   "id": 1024,
+   "nombre": "Insoportable",
+   "clave": "Buff_Weight_Overweight",
+   "descripcion": "Lleva demasiado peso",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "Peso",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Velocidad al correr -100%; Velocidad al caminar -100%; Tasa de consumo de hidratación +40%; Tasa de consumo de energía +40%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1032_Buff_Starve",
+   "id": 1032,
+   "nombre": "Hambriento",
+   "clave": "Buff_Starve",
+   "descripcion": "Tiene una tasa de recuperación reducida y sufre DÑO continuo",
+   "duracion": null,
+   "niveles_max": 3,
+   "grupo": "Hambre",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Velocidad al correr -10%; Velocidad al caminar -10%; Recuperación de resistencia -50%",
+    "Cada 2 s: daño 1"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1041_Buff_Stun",
+   "id": 1041,
+   "nombre": "Aturdimiento",
+   "clave": "Buff_Stun",
+   "descripcion": "Aturdido, reduce la capacidad de acción",
+   "duracion": 7,
+   "niveles_max": 1,
+   "grupo": "Aturdimiento",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Movilidad -85%"
+   ],
+   "aplicado_por": [
+    "Zanahoria oscura"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1042_Buff_Stun_Short",
+   "id": 1042,
+   "nombre": "Aturdimiento",
+   "clave": "Buff_Stun",
+   "descripcion": "Aturdido, reduce la capacidad de acción",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "Aturdimiento",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Movilidad -85%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1051_Buff_Base",
+   "id": 1051,
+   "nombre": "Base",
+   "clave": "Buff_Base",
+   "descripcion": "",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 0.1 s si sin recibir daño 2 s: cura 8",
+    "Mientras dure: Velocidad al correr +1.8",
+    "Cada 0.5 s: quita Sangrado"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1061_Buff_PoisonS",
+   "id": 1061,
+   "nombre": "Veneno",
+   "clave": "Buff_PoisonS",
+   "descripcion": "Recibe daño continuo y reduce la tasa de recuperación",
+   "duracion": 15,
+   "niveles_max": 10,
+   "grupo": "Veneno",
+   "oculto": false,
+   "efectos": [
+    "Cada 1.5 s: daño 1",
+    "Mientras dure: Eficiencia de curación -70%"
+   ],
+   "aplicado_por": [
+    "Hongo (15%)",
+    "Hongo (15%)",
+    "Hongo (15%)",
+    "Hongo (15%)",
+    "Hongo (15%)",
+    "Hongo (15%)",
+    "Pescado salado táctico"
+   ],
+   "quitado_por": [
+    "Leche chocolatada",
+    "Manzana"
+   ]
+  },
+  {
+   "prefab": "1062_Buff_PoisonZombie",
+   "id": 1062,
+   "nombre": "Virus mutante",
+   "clave": "Buff_PoisonZombie",
+   "descripcion": "Infectado con el virus mutante. La mutación se activa con 10 acumulaciones.",
+   "duracion": 15,
+   "niveles_max": 12,
+   "grupo": "Veneno",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO de veneno recibido +0.1; Velocidad al caminar -0.1; Velocidad al correr -0.15",
+    "Cada 2 s: daño 0.5",
+    "Al cambiar de nivel: aplica Mutación"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1063_Buff_PoisonZombieChange",
+   "id": 1063,
+   "nombre": "Mutación",
+   "clave": "Buff_PoisonZombieChange",
+   "descripcion": "Mutado. Todos los atributos se redujeron.",
+   "duracion": 15,
+   "niveles_max": 1,
+   "grupo": "Veneno",
+   "oculto": false,
+   "efectos": [
+    "Cada 2 s: daño 6",
+    "Mientras dure: Multiplicador de DÑO de veneno recibido +1.5; Velocidad al caminar -1.5; Velocidad al correr -2.25; Multiplicador de DÑO de arma -30%; Multiplicador de DÑO cuerpo a cuerpo -30%; cambia el modelo"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1071_Buff_Electric",
+   "id": 1071,
+   "nombre": "Descarga eléctrica",
+   "clave": "Buff_Electric",
+   "descripcion": "Paralizado, reduce la velocidad de movimiento",
+   "duracion": 3,
+   "niveles_max": 4,
+   "grupo": "Eléctrico",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Velocidad al correr -50%; Velocidad al caminar -50%",
+    "Mientras dure: daño 20"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1072_Buff_ElecResistShort",
+   "id": 1072,
+   "nombre": "RES eléctrica",
+   "clave": "Buff_ElecResistShort",
+   "descripcion": "Reduce el DÑO eléctrico recibido",
+   "duracion": 120,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO eléctrico recibido -25%"
+   ],
+   "aplicado_por": [
+    "Inyector de RES eléctrica"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1073_Buff_ElectricGrenade",
+   "id": 1073,
+   "nombre": "Descarga eléctrica",
+   "clave": "Buff_Electric",
+   "descripcion": "Paralizado, reduce la velocidad de movimiento",
+   "duracion": 3,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Mientras dure: aplica Descarga eléctrica",
+    "Mientras dure: daño 20",
+    "Mientras dure: quita este mismo efecto (un nivel)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1074_Buff_FireResistShort",
+   "id": 1074,
+   "nombre": "RES al fuego",
+   "clave": "Buff_FireResistShort",
+   "descripcion": "Reduce el DÑO de fuego recibido",
+   "duracion": 120,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO de fuego recibido -25%"
+   ],
+   "aplicado_por": [
+    "Inyector de RES al fuego"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1075_Buff_PoisonResistShort",
+   "id": 1075,
+   "nombre": "RES al veneno",
+   "clave": "Buff_PoisonResistShort",
+   "descripcion": "Reduce el DÑO de veneno recibido",
+   "duracion": 120,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO de veneno recibido -25%"
+   ],
+   "aplicado_por": [
+    "Inyector de RES al veneno"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1076_Buff_SpaceResistShort",
+   "id": 1076,
+   "nombre": "RES espacial",
+   "clave": "Buff_SpaceResistShort",
+   "descripcion": "Reduce el DÑO espacial recibido",
+   "duracion": 120,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO espacial recibido -25%"
+   ],
+   "aplicado_por": [
+    "Inyector de RES espacial"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1081_Buff_Pain",
+   "id": 1081,
+   "nombre": "Dolor",
+   "clave": "Buff_Pain",
+   "descripcion": "El dolor debilita al personaje y reduce la movilidad",
+   "duracion": 0.5,
+   "niveles_max": 1,
+   "grupo": "Dolor",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Movilidad -30%; Control de retroceso -0.3",
+    "Mientras dure: gasta 5 de aguante"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1082_Buff_PainResistShort",
+   "id": 1082,
+   "nombre": "Calma",
+   "clave": "Buff_PainResistShort",
+   "descripcion": "Ignora el dolor durante 60 segundos",
+   "duracion": 45,
+   "niveles_max": 1,
+   "grupo": "Dolor",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Movilidad -50%",
+    "Mientras dure: gasta 5 de aguante"
+   ],
+   "aplicado_por": [
+    "Aspirina"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1083_Buff_PainResistMiddle",
+   "id": 1083,
+   "nombre": "Calma",
+   "clave": "Buff_PainResistMiddle",
+   "descripcion": "Ignora el dolor durante 180 segundos",
+   "duracion": 180,
+   "niveles_max": 1,
+   "grupo": "Dolor",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Movilidad -50%",
+    "Mientras dure: gasta 5 de aguante"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1084_Buff_PainResistLong",
+   "id": 1084,
+   "nombre": "Calma",
+   "clave": "Buff_PainResistLong",
+   "descripcion": "Ignora el dolor durante 300 segundos",
+   "duracion": 300,
+   "niveles_max": 1,
+   "grupo": "Dolor",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Movilidad -50%",
+    "Mientras dure: gasta 5 de aguante"
+   ],
+   "aplicado_por": [
+    "Analgésico"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1091_Buff_HotBlood",
+   "id": 1091,
+   "nombre": "Sangre caliente",
+   "clave": "Buff_HotBlood",
+   "descripcion": "Aumenta la resistencia, pero también el consumo de hidratación",
+   "duracion": 180,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Resistencia +50%; Recuperación de resistencia +100%; Tiempo de recuperación de resistencia -50%; Tasa de consumo de hidratación +200%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1092_Buff_Injector_HotBlood_Trigger",
+   "id": 1092,
+   "nombre": "Irritable",
+   "clave": "Buff_RageTrigger",
+   "descripcion": "Al recibir DÑO, aumenta la velocidad de movimiento y el DÑO cuerpo a cuerpo",
+   "duracion": 60,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Al recibir daño: aplica Furioso"
+   ],
+   "aplicado_por": [
+    "Inyector de sangre caliente"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1093_Buff_Injector_HotBlood_SpeedDamage",
+   "id": 1093,
+   "nombre": "Furioso",
+   "clave": "Buff_Rage",
+   "descripcion": "Aumenta la velocidad de movimiento y el DÑO cuerpo a cuerpo",
+   "duracion": 30,
+   "niveles_max": 7,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Movilidad +0.03; Multiplicador de DÑO cuerpo a cuerpo +0.05"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1101_Buff_Happy",
+   "id": 1101,
+   "nombre": "Feliz",
+   "clave": "Buff_Happy",
+   "descripcion": "¡Estoy muy feliz hoy!",
+   "duracion": 90,
+   "niveles_max": 1,
+   "grupo": "Dolor",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Velocidad al correr +15%; Velocidad al caminar +15%",
+    "Al disparar o atacar: quita este mismo efecto"
+   ],
+   "aplicado_por": [
+    "Gaseosa de cola",
+    "Vodka",
+    "Whisky",
+    "Sobre rojo",
+    "Dulces caseros",
+    "Paleta",
+    "Aguardiente del alma"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1102_Buff_Happy_Horse",
+   "id": 1102,
+   "nombre": "Feliz",
+   "clave": "Buff_Happy",
+   "descripcion": "¡Estoy muy feliz hoy!",
+   "duracion": 9999,
+   "niveles_max": 1,
+   "grupo": "Dolor",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Velocidad al correr +35%; Velocidad al caminar +35%",
+    "Al disparar o atacar: quita Feliz"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1111_Buff_Space",
+   "id": 1111,
+   "nombre": "Perturbación",
+   "clave": "Buff_Space",
+   "descripcion": "Algo se siente... extraño",
+   "duracion": 5,
+   "niveles_max": 12,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 0.5 s: daño 1"
+   ],
+   "aplicado_por": [],
+   "quitado_por": [
+    "Inyector débil contra tormentas espaciales"
+   ]
+  },
+  {
+   "prefab": "1112_Buff_Space2",
+   "id": 1112,
+   "nombre": "Distorsión",
+   "clave": "Buff_Space2",
+   "descripcion": "El espacio a tu alrededor se está colapsando sobre sí mismo",
+   "duracion": 5,
+   "niveles_max": 12,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 0.5 s: daño 1"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1113_Buff_StormProtection1",
+   "id": 1113,
+   "nombre": "Resistencia espacial débil",
+   "clave": "Buff_StormProtection1",
+   "descripcion": "Inmune a perturbación",
+   "duracion": 180,
+   "niveles_max": 1,
+   "grupo": "Protección tormenta",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: 'ElementFactor_Space ' -15%",
+    "Mientras dure: Protección contra tormentas +1"
+   ],
+   "aplicado_por": [
+    "Inyector débil contra tormentas espaciales",
+    "Hongo (15%)"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1114_Buff_StormProtection2",
+   "id": 1114,
+   "nombre": "Resistencia espacial fuerte",
+   "clave": "Buff_StormProtection2",
+   "descripcion": "Inmune a distorsión",
+   "duracion": 120,
+   "niveles_max": 1,
+   "grupo": "Protección tormenta",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: 'ElementFactor_Space ' -20%",
+    "Mientras dure: Protección contra tormentas +2"
+   ],
+   "aplicado_por": [
+    "Inyector experimental contra tormentas espaciales"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1115_Buff_SpaceResistLow",
+   "id": 1115,
+   "nombre": "Reducción de DÑO espacial (P)",
+   "clave": "Buff_SpaceResistLow",
+   "descripcion": "Reduce ligeramente el DÑO espacial recibido",
+   "duracion": 120,
+   "niveles_max": 1,
+   "grupo": "Espacio",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: 'ElementFactor_Space ' -20%",
+    "Mientras dure: Protección contra tormentas +1"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1116_Buff_SpaceResistHigh",
+   "id": 1116,
+   "nombre": "Reducción de DÑO espacial (G)",
+   "clave": "Buff_SpaceResistHigh",
+   "descripcion": "Reduce enormemente el DÑO espacial recibido",
+   "duracion": 120,
+   "niveles_max": 1,
+   "grupo": "Espacio",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: 'ElementFactor_Space ' -20%",
+    "Mientras dure: Protección contra tormentas +2"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1117_Buff_SpaceGun",
+   "id": 1117,
+   "nombre": "Fragmentación",
+   "clave": "Buff_Space3",
+   "descripcion": "Todas las estadísticas se redujeron",
+   "duracion": 5,
+   "niveles_max": 12,
+   "grupo": "Espacio",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s: daño 1",
+    "Mientras dure: Movilidad -50%; Multiplicador de velocidad de bala -50%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1121_Buff_Burn",
+   "id": 1121,
+   "nombre": "Ignición",
+   "clave": "Buff_Burn",
+   "descripcion": "Recibe DÑO continuo y reduce la armadura",
+   "duracion": 10,
+   "niveles_max": 3,
+   "grupo": "Quemadura",
+   "oculto": false,
+   "efectos": [
+    "Cada 0.5 s: daño 1",
+    "Mientras dure: Armadura corporal -10%; Armadura de cabeza -10%; Tasa de consumo de hidratación +5"
+   ],
+   "aplicado_por": [],
+   "quitado_por": [
+    "Botella de agua",
+    "Agua embotellada"
+   ]
+  },
+  {
+   "prefab": "1122_Buff_PoisonLow",
+   "id": 1122,
+   "nombre": "Veneno débil",
+   "clave": "Buff_PoisonLow",
+   "descripcion": "Recibe DÑO de veneno de baja intensidad continuamente",
+   "duracion": 14,
+   "niveles_max": 15,
+   "grupo": "Veneno",
+   "oculto": false,
+   "efectos": [
+    "Cada 2 s: daño 1",
+    "Mientras dure: Eficiencia de curación -70%",
+    "Mientras dure: aplica Náuseas"
+   ],
+   "aplicado_por": [
+    "Excremento"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1123_Buff_Nauseous",
+   "id": 1123,
+   "nombre": "Náuseas",
+   "clave": "Buff_Nauseous",
+   "descripcion": "Causa náuseas. Drena continuamente la hidratación y la energía",
+   "duracion": 10,
+   "niveles_max": 1,
+   "grupo": "Náuseas",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Tasa de consumo de energía +120; Tasa de consumo de hidratación +120",
+    "Cada 1.5 s: quita Intoxicación alimentaria"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1124_Buff_Ghost",
+   "id": 1124,
+   "nombre": "Miedo",
+   "clave": "Buff_Ghost",
+   "descripcion": "Recibe DÑO continuo. Reduce el DÑO de armas de fuego y cuerpo a cuerpo",
+   "duracion": 12,
+   "niveles_max": 8,
+   "grupo": "Fantasma",
+   "oculto": false,
+   "efectos": [
+    "Cada 3 s: daño 1",
+    "Mientras dure: Multiplicador de DÑO de arma -7.5%; Multiplicador de DÑO cuerpo a cuerpo -7.5%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1125_Buff_BurnBig",
+   "id": 1125,
+   "nombre": "Llamarada",
+   "clave": "Buff_Burnbig",
+   "descripcion": "Recibe DÑO continuo y reduce la armadura",
+   "duracion": 10,
+   "niveles_max": 5,
+   "grupo": "Quemadura",
+   "oculto": false,
+   "efectos": [
+    "Cada 0.4 s: daño 1",
+    "Mientras dure: Armadura corporal -12%; Armadura de cabeza -12%; Tasa de consumo de hidratación +6"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1126_Buff_Freeze",
+   "id": 1126,
+   "nombre": "Con frío",
+   "clave": "Buff_Freeze",
+   "descripcion": "Reduce la velocidad de movimiento y la velocidad de recuperación de resistencia",
+   "duracion": 6,
+   "niveles_max": 6,
+   "grupo": "Congelación",
+   "oculto": false,
+   "efectos": [
+    "Al cambiar de nivel: aplica Congelado",
+    "Mientras dure: Movilidad -5%; Recuperación de resistencia -8%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1127_Buff_Frozen",
+   "id": 1127,
+   "nombre": "Congelado",
+   "clave": "Buff_Frozen",
+   "descripcion": "No puede moverse y la resistencia no se recupera",
+   "duracion": 3,
+   "niveles_max": 1,
+   "grupo": "Congelación",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: daño 20",
+    "Mientras dure: Multiplicador de DÑO de hielo recibido +0.15; Movilidad -100%; Recuperación de resistencia -100%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1128_Buff_Electric_NM",
+   "id": 1128,
+   "nombre": "Nanomáquinas",
+   "clave": "Buff_Electric_NM",
+   "descripcion": "Las nanomáquinas están invadiendo.",
+   "duracion": 4.5,
+   "niveles_max": 15,
+   "grupo": "Eléctrico",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Velocidad al correr -35%; Velocidad al caminar -35%; Multiplicador de DÑO eléctrico recibido +0.1",
+    "Al cambiar de nivel: aplica Invasión de nanomáquinas"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1129_Buff_NM_Damage",
+   "id": 1129,
+   "nombre": "Invasión de nanomáquinas",
+   "clave": "Buff_NM_Damage",
+   "descripcion": "Las nanomáquinas invadieron tu cuerpo, pierdes PS continuamente. Casi incurable.",
+   "duracion": null,
+   "niveles_max": 15,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 2 s: daño 1"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1130_Buff_FoodPoison",
+   "id": 1130,
+   "nombre": "Intoxicación alimentaria",
+   "clave": "Buff_Buff_FoodPoison",
+   "descripcion": "Algunas cosas no deben comerse juntas.",
+   "duracion": 25,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 2.5 s: daño 3"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1131_Buff_Water",
+   "id": 1131,
+   "nombre": "Empapado",
+   "clave": "Buff_Water",
+   "descripcion": "Aumenta el DÑO eléctrico recibido y reduce el DÑO de fuego recibido.",
+   "duracion": 10,
+   "niveles_max": 10,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO de fuego recibido -0.05; Multiplicador de DÑO eléctrico recibido +0.05"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1201_Buff_NightVision",
+   "id": 1201,
+   "nombre": "Visión nocturna",
+   "clave": "Buff_NightVision",
+   "descripcion": "Mejora ligeramente la visibilidad nocturna",
+   "duracion": 200,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Habilidad de visión nocturna +0.25"
+   ],
+   "aplicado_por": [
+    "Zanahoria"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1202_Buff_PaperBox",
+   "id": 1202,
+   "nombre": "Camuflaje",
+   "clave": "Buff_PaperBox",
+   "descripcion": "Quédate quieto y nadie te encontrará",
+   "duracion": 200,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: crea una caja de cartón; Campo de visión -50%; Multiplicador de alcance de detección -60%",
+    "Al recibir daño y al disparar o atacar: quita este mismo efecto; efecto visual; aplica Camuflaje"
+   ],
+   "aplicado_por": [
+    "Caja de cartón"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1204_Buff_PaperBoxMelee",
+   "id": 1204,
+   "nombre": "Camuflaje",
+   "clave": "Buff_PaperBox",
+   "descripcion": "Quédate quieto y nadie te encontrará",
+   "duracion": 1,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO cuerpo a cuerpo +0.2",
+    "Al recibir daño y al disparar o atacar: quita este mismo efecto"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1205_Buff_DarkCarrot",
+   "id": 1205,
+   "nombre": "10",
+   "clave": "Buff_DarkCarrot",
+   "descripcion": "Percepción +1000 %, rango de visión −1000 %. Causa aturdimiento por 7 s.",
+   "duracion": 12,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Rango de visión -1000%; Rango de percepción +1000%"
+   ],
+   "aplicado_por": [
+    "Zanahoria oscura"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1206_Buff_Tagilla",
+   "id": 1206,
+   "nombre": "Poder de Tagilla",
+   "clave": "Buff_Tagilla",
+   "descripcion": "Mejora enormemente las habilidades físicas, pero drena los PS continuamente.",
+   "duracion": 90,
+   "niveles_max": 1,
+   "grupo": "Tagilla",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s: daño 2",
+    "Mientras dure: Armadura corporal +1; Movilidad +0.1; Rango de visión +4; Rango de percepción +1; PS máximos +10; Resistencia +15; Recuperación de resistencia +5; Multiplicador de DÑO cuerpo a cuerpo +0.1"
+   ],
+   "aplicado_por": [
+    "Poción de Tagilla"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1207_Buff_Tagilla_Basaka",
+   "id": 1207,
+   "nombre": "Poder del Minotauro",
+   "clave": "Buff_Tagilla_Basaka",
+   "descripcion": "Mejora considerablemente las habilidades físicas, pero drena los PS continuamente.",
+   "duracion": 90,
+   "niveles_max": 1,
+   "grupo": "Tagilla",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s: daño 2",
+    "Mientras dure: Armadura corporal +1; Movilidad +0.1; Rango de visión +4; Rango de percepción +1; PS máximos +10; Resistencia +15; Recuperación de resistencia +5; Multiplicador de DÑO cuerpo a cuerpo +0.1"
+   ],
+   "aplicado_por": [
+    "Poción de Minotauro"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1301_Buff_Boss_Heal_StormFire",
+   "id": 1301,
+   "nombre": "Curar",
+   "clave": "Buff_Heal",
+   "descripcion": "Regeneración continua de PS",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s si sin recibir daño 5 s: cura 6"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1302_Buff_Boss_Heal_StormSpace",
+   "id": 1302,
+   "nombre": "Curar",
+   "clave": "Buff_Heal",
+   "descripcion": "Regeneración continua de PS",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s: cura 5"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1303_Buff_Boss_Trigger_School",
+   "id": 1303,
+   "nombre": "Irritable",
+   "clave": "Buff_RageTrigger",
+   "descripcion": "Al recibir DÑO, aumenta la velocidad de movimiento y el DÑO cuerpo a cuerpo",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Al recibir daño: aplica Furioso"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1304_Buff_Boss_SpeedDamage_School",
+   "id": 1304,
+   "nombre": "Furioso",
+   "clave": "Buff_Rage",
+   "descripcion": "Aumenta la velocidad de movimiento y el DÑO cuerpo a cuerpo",
+   "duracion": 30,
+   "niveles_max": 10,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Movilidad +0.035; Multiplicador de DÑO cuerpo a cuerpo +0.06"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1305_Buff_Boss_Hurt_StormSpace",
+   "id": 1305,
+   "nombre": "Marchito",
+   "clave": "Buff_Hurt",
+   "descripcion": "Este equipo drena continuamente tu fuerza",
+   "duracion": null,
+   "niveles_max": 3,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s: daño 27"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1306_Buff_Boss_Hurt_StormFire",
+   "id": 1306,
+   "nombre": "Marchito",
+   "clave": "Buff_Hurt",
+   "descripcion": "Este equipo drena continuamente tu fuerza",
+   "duracion": null,
+   "niveles_max": 3,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s: daño 10"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1307_Buff_Boss_RedBoss",
+   "id": 1307,
+   "nombre": "",
+   "clave": "Buff_Red",
+   "descripcion": "",
+   "duracion": null,
+   "niveles_max": 3,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s si sin recibir daño 5 s: cura 3"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1401_buff_equip_Hurt",
+   "id": 1401,
+   "nombre": "Marchito",
+   "clave": "Buff_Hurt",
+   "descripcion": "Este equipo drena continuamente tu fuerza",
+   "duracion": 25,
+   "niveles_max": 3,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s: daño 1"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1402_buff_equip_FC_Buff",
+   "id": 1402,
+   "nombre": "Experto",
+   "clave": "Buff_equip_FC_Buff",
+   "descripcion": "DÑO aumentado",
+   "duracion": 10,
+   "niveles_max": 10,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO de arma +0.025"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1403_buff_equip_FC_Remove",
+   "id": 1403,
+   "nombre": "Experto",
+   "clave": "Buff_equip_FC_Buff",
+   "descripcion": "DÑO aumentado",
+   "duracion": 10,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Al disparar o atacar: quita Experto"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1404_buff_equip_BlueBall_Buff",
+   "id": 1404,
+   "nombre": "Poder del paraguas",
+   "clave": "Buff_equip_BlueBall_Buff",
+   "descripcion": "Recupera PS continuamente y aumenta la Armadura, el DÑO cuerpo a cuerpo y el DÑO de arma. Desaparece al atacar o al recibir DÑO.",
+   "duracion": 5.5,
+   "niveles_max": 5,
+   "grupo": "Bola azul",
+   "oculto": false,
+   "efectos": [
+    "Cada 5 s: Armadura corporal +0.2; cura 1; Armadura de cabeza +0.2",
+    "Al recibir daño: quita Balón rojo (un nivel)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1405_buff_equip_RedBall_Buff",
+   "id": 1405,
+   "nombre": "Balón rojo",
+   "clave": "Buff_equip_RedBall_Buff",
+   "descripcion": "Aumenta el DÑO cuerpo a cuerpo y de arma. Desaparece al atacar.",
+   "duracion": 5.5,
+   "niveles_max": 5,
+   "grupo": "Bola roja",
+   "oculto": false,
+   "efectos": [
+    "Cada 5 s: Multiplicador de DÑO de arma +0.05; Multiplicador de DÑO cuerpo a cuerpo +0.05",
+    "Al disparar o atacar: quita Poder del paraguas (un nivel)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1406_buff_equip_BlueBall_Remove",
+   "id": 1406,
+   "nombre": "Poder del paraguas",
+   "clave": "Buff_equip_BlueBall_Buff",
+   "descripcion": "Recupera PS continuamente y aumenta la Armadura, el DÑO cuerpo a cuerpo y el DÑO de arma. Desaparece al atacar o al recibir DÑO.",
+   "duracion": 5.5,
+   "niveles_max": 1,
+   "grupo": "Bola roja",
+   "oculto": true,
+   "efectos": [
+    "Al recibir daño: quita Poder del paraguas"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1407_buff_equip_RedBall_Remove",
+   "id": 1407,
+   "nombre": "Balón rojo",
+   "clave": "Buff_equip_RedBall_Buff",
+   "descripcion": "Aumenta el DÑO cuerpo a cuerpo y de arma. Desaparece al atacar.",
+   "duracion": 10,
+   "niveles_max": 1,
+   "grupo": "Bola azul",
+   "oculto": true,
+   "efectos": [
+    "Al disparar o atacar: quita Experto"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1408_buff_TwoBall_Addbuff",
+   "id": 1408,
+   "nombre": "Carga de fusión",
+   "clave": "Buff_TwoBall_Layer",
+   "descripcion": "Al alcanzar 100 cargas, obtienes efectos, pero cualquier ataque interrumpe la carga.",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Cada 0.08 s: aplica Carga de fusión",
+    "Al recibir daño: quita este mismo efecto (un nivel)",
+    "Al disparar o atacar: quita Carga de fusión"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1409_buff_TwoBall_Require",
+   "id": 1409,
+   "nombre": "Carga de fusión",
+   "clave": "Buff_TwoBall_Layer",
+   "descripcion": "Al alcanzar 100 cargas, obtienes efectos, pero cualquier ataque interrumpe la carga.",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1410_buff_TwoBall_Layer",
+   "id": 1410,
+   "nombre": "Carga de fusión",
+   "clave": "Buff_TwoBall_Layer",
+   "descripcion": "Al alcanzar 100 cargas, obtienes efectos, pero cualquier ataque interrumpe la carga.",
+   "duracion": 0.45,
+   "niveles_max": 100,
+   "grupo": "Bola azul",
+   "oculto": false,
+   "efectos": [
+    "Al cambiar de nivel y cada 1 s si nivel ≥ 100: aplica Poder del paraguas",
+    "Al disparar o atacar: quita este mismo efecto"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1411_buff_TwoBall_Blue",
+   "id": 1411,
+   "nombre": "Poder del paraguas",
+   "clave": "Buff_equip_BlueBall_Buff",
+   "descripcion": "Recupera PS continuamente y aumenta la Armadura, el DÑO cuerpo a cuerpo y el DÑO de arma. Desaparece al atacar o al recibir DÑO.",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "Bola azul",
+   "oculto": false,
+   "efectos": [
+    "Cada 5 s: Armadura corporal +3; cura 3; Armadura de cabeza +3; Multiplicador de DÑO de arma +0.15; Multiplicador de DÑO cuerpo a cuerpo +0.25",
+    "Al recibir daño y al disparar o atacar: quita este mismo efecto"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1412_buff_TwoBall_Red",
+   "id": 1412,
+   "nombre": "Balón rojo",
+   "clave": "Buff_equip_RedBall_Buff",
+   "descripcion": "Aumenta el DÑO cuerpo a cuerpo y de arma. Desaparece al atacar.",
+   "duracion": 3,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO de arma +0.2; Multiplicador de DÑO cuerpo a cuerpo +0.2",
+    "Al disparar o atacar: quita este mismo efecto"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1481_Buff_Totem_Heal1",
+   "id": 1481,
+   "nombre": "Curar",
+   "clave": "Buff_Heal",
+   "descripcion": "Regeneración continua de PS",
+   "duracion": 30,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Cada 1 s: cura 2"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1491_buff_equip_BleedResist",
+   "id": 1491,
+   "nombre": "Inmunidad al sangrado",
+   "clave": "Buff_BleedResist",
+   "descripcion": "Eres inmune al sangrado",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "Sangrado",
+   "oculto": true,
+   "efectos": [
+    "Ocupa el grupo «Sangrado» con prioridad 10: impide los efectos de ese grupo con menos prioridad (inmunidad)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1492_buff_equip_PoisonResist",
+   "id": 1492,
+   "nombre": "Inmunidad al veneno",
+   "clave": "Buff_PoisonResist",
+   "descripcion": "Eres inmune al veneno",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "Veneno",
+   "oculto": true,
+   "efectos": [
+    "Ocupa el grupo «Veneno» con prioridad 10: impide los efectos de ese grupo con menos prioridad (inmunidad)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1493_buff_equip_ElecResist",
+   "id": 1493,
+   "nombre": "Inmunidad eléctrica",
+   "clave": "Buff_ElecResist",
+   "descripcion": "Eres inmune a la electricidad",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "Eléctrico",
+   "oculto": true,
+   "efectos": [
+    "Ocupa el grupo «Eléctrico» con prioridad 10: impide los efectos de ese grupo con menos prioridad (inmunidad)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1494_buff_equip_BurnResist",
+   "id": 1494,
+   "nombre": "Inmunidad a la ignición",
+   "clave": "Buff_BurnResist",
+   "descripcion": "Eres inmune a la ignición",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "Quemadura",
+   "oculto": true,
+   "efectos": [
+    "Ocupa el grupo «Quemadura» con prioridad 10: impide los efectos de ese grupo con menos prioridad (inmunidad)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1495_buff_equip_SpaceResist",
+   "id": 1495,
+   "nombre": "Inmunidad a la fragmentación",
+   "clave": "Buff_SpaceResist",
+   "descripcion": "Eres inmune a la fragmentación",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "Espacio",
+   "oculto": true,
+   "efectos": [
+    "Ocupa el grupo «Espacio» con prioridad 10: impide los efectos de ese grupo con menos prioridad (inmunidad)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1496_buff_equip_NauseousResist",
+   "id": 1496,
+   "nombre": "Inmunidad a náuseas",
+   "clave": "Buff_NauseousResist",
+   "descripcion": "Eres inmune a las náuseas",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "Náuseas",
+   "oculto": true,
+   "efectos": [
+    "Ocupa el grupo «Náuseas» con prioridad 10: impide los efectos de ese grupo con menos prioridad (inmunidad)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1497_buff_equip_StunResist",
+   "id": 1497,
+   "nombre": "Inmunidad al aturdimiento",
+   "clave": "Buff_StunResist",
+   "descripcion": "Eres inmune al aturdimiento",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "Aturdimiento",
+   "oculto": true,
+   "efectos": [
+    "Ocupa el grupo «Aturdimiento» con prioridad 10: impide los efectos de ese grupo con menos prioridad (inmunidad)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1498_buff_equip_GhostResist",
+   "id": 1498,
+   "nombre": "Inmunidad al miedo",
+   "clave": "Buff_GhostResist",
+   "descripcion": "Eres inmune al miedo",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "Fantasma",
+   "oculto": true,
+   "efectos": [
+    "Ocupa el grupo «Fantasma» con prioridad 10: impide los efectos de ese grupo con menos prioridad (inmunidad)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1499_Buff_RedEye",
+   "id": 1499,
+   "nombre": "???",
+   "clave": "Buff_Buff_RedEye",
+   "descripcion": "???",
+   "duracion": 999,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Armadura corporal +0.5; Armadura de cabeza +0.5; Multiplicador de DÑO de arma +10%; DÑO de tiros en la cabeza +0.1; Probabilidad de CRÍT cuerpo a cuerpo +0.1; DÑO CRÍT cuerpo a cuerpo +0.1; Rango de percepción +1.5; PS máximos +15"
+   ],
+   "aplicado_por": [
+    "???"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1500_Buff_BlueEye",
+   "id": 1500,
+   "nombre": "???",
+   "clave": "Buff_Buff_RedEye",
+   "descripcion": "???",
+   "duracion": 999,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Armadura corporal +0.5; Armadura de cabeza +0.5; Multiplicador de DÑO de arma +10%; DÑO de tiros en la cabeza +0.1; Probabilidad de CRÍT cuerpo a cuerpo +0.1; DÑO CRÍT cuerpo a cuerpo +0.1; Rango de percepción +1.5; PS máximos +15; Protección contra frío +1"
+   ],
+   "aplicado_por": [
+    "???"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1501_Buff_Equip_PainResist",
+   "id": 1501,
+   "nombre": "Calma",
+   "clave": "Buff_PainResistShort",
+   "descripcion": "",
+   "duracion": 1.5,
+   "niveles_max": 1,
+   "grupo": "Dolor",
+   "oculto": true,
+   "efectos": [
+    "Mientras dure: Movilidad -50%",
+    "Mientras dure: gasta 5 de aguante"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "1900_buff_Totem_Describe_hurt",
+   "id": 1900,
+   "nombre": "Maldición del tótem",
+   "clave": "Buff_Totem_Describe_hurt",
+   "descripcion": "Pierdes PS continuamente",
+   "duracion": 1.2,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "2001_Buff_Hypoxia",
+   "id": 2001,
+   "nombre": "Hipoxia",
+   "clave": "Buff_Hypoxia",
+   "descripcion": "Necesita más oxígeno.",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 1 s: daño 10"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "2101_Buff_Cold",
+   "id": 2101,
+   "nombre": "Frío",
+   "clave": "Buff_Cold",
+   "descripcion": "Reduce la velocidad de movimiento, cadencia de tiro y RES al hielo",
+   "duracion": null,
+   "niveles_max": 100,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 0.25 s si nivel ≥ 100: aplica Congelación",
+    "Mientras dure: Tasa de consumo de energía +1.3%; Movilidad -0.25%; Multiplicador de cadencia de tiro -0.003; Multiplicador de DÑO de hielo recibido +0.3%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": [
+    "Vodka",
+    "Whisky",
+    "Inyector de sangre caliente",
+    "Aguardiente del alma",
+    "Pomada contra la congelación"
+   ]
+  },
+  {
+   "prefab": "2102_Buff_SuperCold",
+   "id": 2102,
+   "nombre": "Hipotermia",
+   "clave": "Buff_SuperCold",
+   "descripcion": "La temperatura corporal está por debajo del nivel seguro, todas las funciones corporales están gravemente afectadas",
+   "duracion": null,
+   "niveles_max": 100,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 0.25 s si nivel ≥ 100: daño 10",
+    "Mientras dure: Multiplicador de cadencia de tiro -0.5%; Velocidad de recarga -0.006; Tiempo de recuperación de resistencia +0.03; Recuperación de resistencia -0.6%; Consumo de resistencia +1.5%; Multiplicador de DÑO de hielo recibido +1%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "2201_Buff_HurtByCold",
+   "id": 2201,
+   "nombre": "Congelación",
+   "clave": "Buff_HurtByCold",
+   "descripcion": "Pierde PS continuamente. Reduce la RES al hielo",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Cada 1.5 s: daño 1; Multiplicador de DÑO de hielo recibido +25%"
+   ],
+   "aplicado_por": [],
+   "quitado_por": [
+    "Gaseosa de cola",
+    "Vodka",
+    "Whisky",
+    "Inyector de sangre caliente",
+    "Aguardiente del alma",
+    "Pomada contra la congelación"
+   ]
+  },
+  {
+   "prefab": "2301_Buff_ColdResist",
+   "id": 2301,
+   "nombre": "Protección contra el frío",
+   "clave": "Buff_ColdResist",
+   "descripcion": "Aumenta temporalmente la protección contra el frío en 1 nivel",
+   "duracion": 60,
+   "niveles_max": 1,
+   "grupo": "Congelación",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Protección contra frío +1"
+   ],
+   "aplicado_por": [
+    "Vodka",
+    "Whisky",
+    "Inyector de sangre caliente",
+    "Aguardiente del alma"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "3001_Buff_Eaten_Orange",
+   "id": 3001,
+   "nombre": "",
+   "clave": "Buff_Buff_Eaten_Orange",
+   "descripcion": "",
+   "duracion": 90,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Mientras dure: aplica Intoxicación alimentaria"
+   ],
+   "aplicado_por": [
+    "Naranja"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "3002_Buff_Eaten_Protein",
+   "id": 3002,
+   "nombre": "",
+   "clave": "Buff_Buff_Eaten_Orange",
+   "descripcion": "",
+   "duracion": 90,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Mientras dure: aplica Intoxicación alimentaria"
+   ],
+   "aplicado_por": [
+    "Proteína en polvo"
+   ],
+   "quitado_por": []
+  },
+  {
+   "prefab": "3101_Buff_PP_ChargedHeadshot_1",
+   "id": 3101,
+   "nombre": "",
+   "clave": "Buff_Buff_Eaten_Orange",
+   "descripcion": "",
+   "duracion": null,
+   "niveles_max": 3,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Al cambiar de nivel si nivel ≥ 3: aplica 3102_Buff_PP_ChargedHeadshot_2_Crit; quita este mismo efecto"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "3102_Buff_PP_ChargedHeadshot_2_Crit",
+   "id": 3102,
+   "nombre": "Tiro en la cabeza cargado",
+   "clave": "Buff_PP_ChargedHeadshot_2_Crit",
+   "descripcion": "DÑO de tiro en la cabeza aumentado.",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: DÑO de tiros en la cabeza +0.5; quita 3101_Buff_PP_ChargedHeadshot_1",
+    "Al disparar o atacar: quita este mismo efecto"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "3103_Buff_PP_SustainedFire",
+   "id": 3103,
+   "nombre": "Fuego continuo",
+   "clave": "Buff_PP_SustainedFire",
+   "descripcion": "Aumenta el DÑO de arma en un 1 % y el control de retroceso en un 1 %. También reduce la dispersión del arma en un 1 % (dura 1 s y se acumula hasta 50 veces).",
+   "duracion": 1,
+   "niveles_max": 50,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO de arma +0.01; Control de retroceso +0.01; Dispersión del arma -0.01"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "3104_Buff_PP_FocusedHeadshot",
+   "id": 3104,
+   "nombre": "Concentración",
+   "clave": "Buff_PP_FocusedHeadshot",
+   "descripcion": "Aumenta en un 5 % el DÑO de tiro en la cabeza (se acumula hasta 10 veces). Cada disparo consume 1 acumulación.",
+   "duracion": 11,
+   "niveles_max": 10,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: DÑO de tiros en la cabeza +0.05",
+    "Al disparar o atacar: quita este mismo efecto (un nivel)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "3105_Buff_PP_GrowingArmor",
+   "id": 3105,
+   "nombre": "Acumulación de armadura",
+   "clave": "Buff_PP_GrowingArmor",
+   "descripcion": "Aumenta en 0.2 la armadura corporal y la armadura de cabeza (se acumula hasta 10 veces). Cada golpe recibido consume 1 acumulación.",
+   "duracion": 11,
+   "niveles_max": 10,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Armadura corporal +0.15; Armadura de cabeza +0.15",
+    "Al recibir daño: quita este mismo efecto (un nivel)"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "3106_Buff_PP_RunningFury",
+   "id": 3106,
+   "nombre": "Furia en carrera",
+   "clave": "Buff_Buff_PP_RunningFury",
+   "descripcion": "Aumenta en un 1.5 % la velocidad de movimiento y en un 3 % el DÑO cuerpo a cuerpo (se acumula hasta 30 veces).",
+   "duracion": 1.2,
+   "niveles_max": 30,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Movilidad +0.015; Multiplicador de DÑO cuerpo a cuerpo +0.03"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "3107_Buff_PP_WoundTempering",
+   "id": 3107,
+   "nombre": "Curación",
+   "clave": "Buff_PP_WoundTempering",
+   "descripcion": "Aumenta los PS máximos en 8, hasta un máximo de 40.",
+   "duracion": null,
+   "niveles_max": 5,
+   "grupo": "",
+   "oculto": false,
+   "efectos": [
+    "Mientras dure: Movilidad +0.015; Multiplicador de DÑO cuerpo a cuerpo +0.03"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "3199_Buff_IslandStart",
+   "id": 3199,
+   "nombre": "Curación",
+   "clave": "Buff_PP_WoundTempering",
+   "descripcion": "Aumenta los PS máximos en 8, hasta un máximo de 40.",
+   "duracion": null,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Mientras dure: PS máximos +15; Capacidad de mochila +10"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "4001_Buff_Explosive_Gun",
+   "id": 4001,
+   "nombre": "",
+   "clave": "Buff_Buff_Eaten_Orange",
+   "descripcion": "",
+   "duracion": 0.2,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Mientras dure: explosión de 20 daño, radio 9; quita este mismo efecto"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "4002_Buff_MingChao_Lynae",
+   "id": 4002,
+   "nombre": "",
+   "clave": "Buff_Buff_Eaten_Orange",
+   "descripcion": "",
+   "duracion": 10,
+   "niveles_max": 4,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Mientras dure: Multiplicador de DÑO físico recibido +0.075"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "4003_Buff_MingChao_Carletta_1",
+   "id": 4003,
+   "nombre": "",
+   "clave": "Buff_Buff_Eaten_Orange",
+   "descripcion": "",
+   "duracion": 6,
+   "niveles_max": 3,
+   "grupo": "Congelación",
+   "oculto": true,
+   "efectos": [
+    "Al cambiar de nivel si nivel ≥ 3: aplica 1127_Buff_Frozen; quita este mismo efecto"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "4004_Buff_MingChao_Carletta_2",
+   "id": 4004,
+   "nombre": "",
+   "clave": "Buff_Buff_Eaten_Orange",
+   "descripcion": "",
+   "duracion": 0.2,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [
+    "Mientras dure: explosión de 0 daño, radio 9; quita 4003_Buff_MingChao_Carletta_1"
+   ],
+   "aplicado_por": [],
+   "quitado_por": []
+  },
+  {
+   "prefab": "4005_Buff_MingChao_Carletta_3",
+   "id": 4005,
+   "nombre": "",
+   "clave": "Buff_Buff_Eaten_Orange",
+   "descripcion": "",
+   "duracion": 6,
+   "niveles_max": 1,
+   "grupo": "",
+   "oculto": true,
+   "efectos": [],
+   "aplicado_por": [],
+   "quitado_por": []
+  }
+ ]
+}

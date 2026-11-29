@@ -1,0 +1,251 @@
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --touch-stick-size: clamp(74px, 13vh, 100px);
+}
+
+#game-shell {
+  inset-block-end: auto;
+  block-size: 100vh;
+  block-size: 100dvh;
+}
+
+#game-canvas { touch-action: none; }
+
+.hud-top {
+  inset-block-start: max(10px, calc(var(--safe-top) + 6px));
+  inset-inline-start: max(10px, calc(var(--safe-left) + 6px));
+  inset-inline-end: max(10px, calc(var(--safe-right) + 6px));
+}
+
+.hud-bottom {
+  inset-inline-start: max(10px, calc(var(--safe-left) + 6px));
+  inset-inline-end: max(10px, calc(var(--safe-right) + 6px));
+  inset-block-end: max(10px, calc(var(--safe-bottom) + 6px));
+}
+
+.menu-overlay,
+.signal-overlay,
+.loading-screen {
+  padding-block-start: max(14px, var(--safe-top));
+  padding-block-end: max(14px, var(--safe-bottom));
+  padding-inline-start: max(16px, var(--safe-left));
+  padding-inline-end: max(16px, var(--safe-right));
+  overflow-y: auto;
+}
+
+.signal-stage { inline-size: min(620px, 100%); }
+.signal-overlay { align-items: safe center; }
+body.ui-scale-115 { --ui-layout-scale: 1.15; }
+body.ui-scale-125 { --ui-layout-scale: 1.25; }
+
+dialog {
+  max-inline-size: calc((100vw - var(--safe-left) - var(--safe-right) - 16px) / var(--ui-layout-scale, 1));
+  max-block-size: calc((100dvh - var(--safe-top) - var(--safe-bottom) - 16px) / var(--ui-layout-scale, 1));
+  overflow-wrap: anywhere;
+}
+
+#touch-controls {
+  position: fixed;
+  z-index: 22;
+  inset-inline-start: max(8px, calc(var(--safe-left) + 6px));
+  inset-inline-end: max(8px, calc(var(--safe-right) + 6px));
+  inset-block-end: max(8px, calc(var(--safe-bottom) + 5px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 4px;
+  pointer-events: none;
+  font-family: var(--font-ui);
+}
+
+.touch-side, .touch-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.touch-side:first-child { justify-self: start; }
+.touch-combat { justify-self: end; }
+.touch-center { align-self: end; }
+.touch-center details { position: relative; }
+.touch-extra {
+  position: absolute;
+  inset-block-end: calc(100% + 5px);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid #90a8a954;
+  border-radius: 8px;
+  background: #101a1ef8;
+}
+
+.touch-pair { display: flex; gap: 4px; }
+#touch-controls button, #touch-controls summary {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 38px;
+  padding: 3px 6px;
+  border: 1px solid #c5d4d467;
+  border-radius: 6px;
+  background: #101a1ef2;
+  color: #fff;
+  font: 700 clamp(10px, 2.8vw, 12px) / 1.2 var(--font-ui);
+  text-align: center;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+
+#touch-controls summary::-webkit-details-marker { display: none; }
+#touch-controls button[aria-pressed="true"] { color: #151309; background: #f4bf63; }
+#touch-controls [data-touch-action="interact"] { color: #fce5b6; border-color: #f4bf63a6; }
+
+.touch-stick {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch-stick-size);
+  block-size: var(--touch-stick-size);
+  border: 1px solid #d5e8e377;
+  border-radius: 50%;
+  background: #101a1ed9;
+  box-shadow: inset 0 0 0 5px #b8cdd212;
+  pointer-events: auto;
+  touch-action: none;
+}
+.touch-stick span {
+  inline-size: 39%;
+  block-size: 39%;
+  border: 1px solid #d6e1dbad;
+  border-radius: 50%;
+  background: #77959670;
+  translate: var(--stick-x, 0) var(--stick-z, 0);
+}
+.touch-stick[data-held] { border-color: #f4bf63; }
+#touch-fire span { border-color: #f4bf63; background: #f4bf6340; }
+.touch-stick small {
+  position: absolute;
+  inset-block-end: 11%;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.touch-mode #bunker-hint,
+.touch-mode .menu-footer,
+.touch-mode .radar-key,
+.touch-mode .quickbelt kbd,
+.touch-mode .panel-close kbd { display: none; }
+
+.touch-mode .utility-row kbd { display: none; }
+
+.touch-mode .utility-row .util-icon,
+.touch-mode .utility-row .util-pill {
+  min-block-size: 36px;
+  min-inline-size: 36px;
+  touch-action: manipulation;
+}
+
+.touch-mode .hud-bottom {
+  inset-block-end: calc(var(--safe-bottom) + var(--touch-stick-size) + 55px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 4px;
+}
+.touch-mode .hud-bottom .vitals-minimal { display: contents; }
+.touch-mode .hud-bottom .status-alerts { grid-column: 1 / -1; }
+.touch-mode .hud-bottom .bars-stack { grid-column: 1; grid-row: 2; }
+.touch-mode .hud-bottom .weapon-minimal {
+  grid-column: 2;
+  grid-row: 2;
+  min-inline-size: 0;
+  padding: 4px;
+}
+.touch-mode .hud-bottom .weapon-minimal > * { max-inline-size: 100%; }
+.touch-mode .hud-bottom .quickbelt {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 3px;
+  max-inline-size: 420px;
+}
+.touch-mode .qb-slot { inline-size: 100%; block-size: 33px; }
+.touch-mode .action-banner { inset-block-end: calc(var(--safe-bottom) + var(--touch-stick-size) + 145px); }
+.touch-mode .subtitles-bar {
+  inset-block-end: calc(var(--safe-bottom) + var(--touch-stick-size) + 128px);
+  max-inline-size: min(650px, 88vw);
+}
+.touch-mode .game-panel :is(.section-tabs button, .panel-close, .map-zoom-controls button) {
+  min-block-size: 39px;
+  touch-action: manipulation;
+}
+
+@media (max-width: 620px) {
+  .hud-bottom { gap: 6px; }
+  .hud-bottom .quickbelt { flex-wrap: wrap; }
+  .hud-bottom .weapon-minimal { min-inline-size: 0; }
+  .hud-bottom .weapon-minimal > * { max-inline-size: 100%; }
+  .touch-mode .top-left-stack, .touch-mode .top-right-stack { min-inline-size: 0; }
+  .touch-mode .top-center-stack { justify-self: start; }
+  .touch-mode .utility-row { max-inline-size: none; }
+  .touch-mode .sector-strip { max-inline-size: 100%; flex-wrap: wrap; gap: 3px 6px; }
+  .touch-mode .sector-name, .touch-mode .sector-sep { display: none; }
+  .touch-mode #minimap-canvas { inline-size: min(20vw, 90px); block-size: auto; }
+  .touch-mode .quest-minimal { inline-size: min(184px, 48vw); }
+}
+
+@media (max-width: 620px), (max-height: 520px) {
+  .touch-mode .quest-list li:nth-child(n + 2),
+  .touch-mode .quest-minimal-head kbd { display: none; }
+  .touch-mode .hud-bottom .weapon-minimal {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 3px;
+  }
+  .touch-mode .reload-minimal { grid-column: 1 / -1; grid-row: 1; inline-size: 100%; }
+  .touch-mode .reload-minimal kbd { display: none; }
+  .touch-mode .ammo-block { grid-column: 1; grid-row: 2; gap: 2px; }
+  .touch-mode .ammo-mag { font-size: 21px; }
+  .touch-mode .ammo-reserve, .touch-mode .ammo-sep { font-size: 11px; }
+  .touch-mode .weapon-meta-row { grid-column: 2; grid-row: 2; min-inline-size: 0; justify-content: end; }
+  .touch-mode :is(#weapon-name, #flashlight-badge) { display: none; }
+  .touch-mode #ap-badge { max-inline-size: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .touch-mode .slot-tabs { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .touch-mode .slot-tab { min-inline-size: 0; min-block-size: 26px; padding: 2px 3px; }
+  .touch-mode .slot-tab span { min-inline-size: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .touch-mode .radio-card { inset-inline-start: max(10px, var(--safe-left)); inset-block-end: auto; inset-block-start: calc(var(--safe-top) + 155px); inline-size: min(280px, 88vw); }
+  .touch-mode .radio-head small { display: none; }
+  .touch-mode .radio-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  :root { --touch-stick-size: 76px; }
+  .touch-mode .hud-bottom {
+    inset-inline-start: calc(var(--safe-left) + 126px);
+    inset-inline-end: calc(var(--safe-right) + 126px);
+    inset-block-end: max(7px, var(--safe-bottom));
+  }
+  .touch-mode .touch-center { flex-direction: row; margin-block-end: 110px; }
+  .touch-mode .touch-center details { align-self: center; }
+  .touch-mode .action-banner { inset-block-end: calc(var(--safe-bottom) + 155px); }
+  .touch-mode .subtitles-bar { inset-block-end: calc(var(--safe-bottom) + 142px); }
+  .touch-mode #minimap-canvas { inline-size: 68px; block-size: auto; }
+  .touch-mode .radio-card { inset-block-start: calc(var(--safe-top) + 115px); inline-size: min(280px, 34vw); }
+  .signal-stage { gap: 10px; }
+}
+
+@media (max-height: 400px) {
+  .menu-card { min-inline-size: 0; }
+  .touch-mode .status-alerts { display: none; }
+  .touch-mode .quest-minimal { max-inline-size: 36vw; }
+}

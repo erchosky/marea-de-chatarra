@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23131d21' stroke='%23facc15' stroke-width='2'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23f4cf57'/%3E%3Crect x='13' y='15' width='8' height='4' rx='1.5' fill='%23ea6a1f'/%3E%3C/svg%3E"
+    />
+    <title>Marea de Chatarra — Puerto Junco · Andén 6</title>
+  </head>
+  <body>
+    <main id="game-shell">
+      <h1 class="sr-only">Marea de Chatarra — Juego de extracción cenital en Puerto Junco</h1>
+      <canvas id="game-canvas" aria-label="Escena 3D de Marea de Chatarra"></canvas>
+
+      <div id="danger-vignette" aria-hidden="true"></div>
+      <div id="hit-direction" aria-hidden="true"></div>
+
+      <!-- Dynamic tactical reticle -->
+      <div id="crosshair" hidden aria-hidden="true">
+        <span class="ch-line ch-top"></span>
+        <span class="ch-line ch-bottom"></span>
+        <span class="ch-line ch-left"></span>
+        <span class="ch-line ch-right"></span>
+        <span class="ch-dot"></span>
+        <div id="ch-reload-wrap" class="ch-reload-wrap" hidden>
+          <progress id="ch-reload-ring" class="progress-ring ch-reload-ring" max="100" value="0" aria-label="Recarga en curso"></progress>
+          <span id="ch-reload-sweet" class="ch-reload-sweet">R</span>
+        </div>
+        <span id="hitmarker" class="hitmarker"></span>
+        <span id="headshot-tag">CRIT</span>
+      </div>
+
+      <div id="world-overlay" aria-hidden="true"></div>
+
+      <!-- ═══ MAIN MENU OVERLAY ═══ -->
+      <section id="main-menu-overlay" class="menu-overlay" aria-label="Menú principal de Marea de Chatarra">
+        <div class="menu-backdrop" aria-hidden="true"></div>
+        <div class="menu-card">
+          <header class="menu-brand">
+            <span class="menu-kicker">Puerto Junco</span>
+            <h2 class="menu-title">Marea de <span>Chatarra</span></h2>
+            <p class="menu-tagline">RR. HH. te declaró muerto a las 03:17 para ahorrar finiquitos. Pilla pistola, saquea Puerto Junco y haz que paguen hasta la última ronda.</p>
+          </header>
+
+          <div id="menu-save-alert" class="menu-save-alert" hidden role="status" aria-live="polite"></div>
+
+          <nav class="menu-nav" aria-label="Opciones principales">
+            <div class="menu-continue-wrap" hidden>
+              <button id="menu-continue-btn" type="button" class="menu-btn" aria-describedby="menu-continue-meta">
+                <span data-i18n="menu.continue">Continuar partida</span>
+              </button>
+              <small id="menu-continue-meta" class="menu-btn-meta"></small>
+            </div>
+            <button id="menu-new-btn" type="button" class="menu-btn">
+              <span data-i18n="menu.newGame">Nueva partida</span>
+            </button>
+            <div class="menu-sub-row">
+              <button id="menu-settings-btn" type="button" class="menu-btn" data-i18n="menu.settings">Ajustes</button>
+              <button id="menu-controls-btn" type="button" class="menu-btn" data-i18n="menu.controls">Controles</button>
+            </div>
+          </nav>
+
+          <footer class="menu-footer">
+            <span><kbd>↑</kbd> <kbd>↓</kbd> Navegar</span>
+            <span><kbd>Enter</kbd> Elegir</span>
+            <span id="menu-gamepad-hint" hidden><kbd>A</kbd> Elegir · <kbd>B</kbd> Volver</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ═══ PROLOGUE 0–15s: LA SEÑAL ═══ -->
+      <section id="prologue-signal-overlay" class="signal-overlay" hidden aria-label="Introducción: La señal">
+        <div class="signal-stage">
+          <div class="signal-radio-unit" aria-hidden="true">
+            <div class="signal-freq">03:17 MHz · COMPUERTA 4</div>
+            <div class="signal-wave">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div id="signal-title-card" class="signal-title-card" hidden>
+            <span class="menu-kicker">PUERTO JUNCO · ANDÉN 6</span>
+            <h2>MAREA DE CHATARRA</h2>
+          </div>
+
+          <div class="signal-subtitle-box" aria-live="polite">
+            <div class="signal-speaker-row">
+              <strong id="signal-speaker">RADIO · CANAL 03:17</strong>
+              <small id="signal-channel">Estática de muelle</small>
+            </div>
+            <p id="signal-text" class="signal-text">[Estática intermitente…]</p>
+          </div>
+
+          <div class="signal-actions">
+            <button id="signal-next-btn" type="button" class="primary-btn">Seguir oyendo chanchullos</button>
+            <button id="signal-skip-btn" type="button" class="secondary-btn">Saltar chapa de intro</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ IN-GAME TACTICAL HUD ═══ -->
+      <div id="gameplay-hud" hidden>
+        <header class="hud-top">
+          <div class="top-left-stack">
+            <div class="sector-strip">
+              <span id="mode-badge" class="sector-tag">ANDÉN 6</span>
+              <span id="poi-label" class="sector-name">Refugio de Carga</span>
+              <span class="sector-sep" aria-hidden="true">·</span>
+              <span id="profile-badge" class="sector-mono">Nv.1 · 1.200 ¤</span>
+              <span id="raid-counters" class="sector-mono" hidden>
+                <strong id="raid-timer">00:00</strong>
+              </span>
+            </div>
+
+            <!-- Save Status Pill (Polish #1) -->
+            <div id="save-status-pill" class="save-status-pill" hidden role="status" aria-live="polite">
+              <span id="save-status-text">Guardado</span>
+              <button id="save-retry-btn" type="button" class="save-retry-btn" hidden>Reintentar</button>
+            </div>
+
+            <!-- Active Objective Strip -->
+            <section id="quest-panel" class="quest-minimal" aria-label="Objetivo actual">
+              <div class="quest-minimal-head">
+                <span id="quest-panel-heading">OBJETIVO</span>
+                <kbd id="kbd-journal-hint">J</kbd>
+              </div>
+              <ul id="quest-list" class="quest-list"></ul>
+            </section>
+          </div>
+
+          <!-- Top-Center: Extraction Bearing, Tide Alert & Boss Bar -->
+          <div class="top-center-stack">
+            <div id="compass-strip" class="compass-whisper" hidden aria-label="Extracción más cercana">
+              <span id="compass-extract" class="compass-extract">EXT · SALIDA · --m</span>
+              <span id="compass-boss" class="compass-boss" hidden>CAP. SALMUERA · --m</span>
+            </div>
+
+            <!-- Bajamar Tide & Power Status Banner (Section 3) -->
+            <div id="tide-banner" class="tide-banner" hidden role="status" aria-live="polite">
+              <span id="tide-banner-icon" class="tide-icon" aria-hidden="true">≈</span>
+              <span id="tide-banner-text">MAREA BAJA · Cuadro en Patio de Servicio</span>
+            </div>
+
+            <section id="boss-bar-wrap" class="boss-bar-minimal" hidden aria-live="polite">
+              <div class="boss-bar-head">
+                <span id="boss-bar-name">CAPITÁN SALMUERA · ESTACIÓN NORTE</span>
+                <strong id="boss-bar-hp">165 / 165</strong>
+              </div>
+              <progress id="boss-bar" max="165" value="165" aria-label="Salud del jefe Capitán Salmuera"></progress>
+            </section>
+          </div>
+
+          <!-- Top-Right: Utility Controls + Tactical Radar -->
+          <div class="top-right-stack">
+            <div class="utility-row">
+              <button id="deploy-top-btn" type="button" class="util-pill util-deploy" title="Selector de despliegue" data-i18n="hud.deploy">
+                Desplegar
+              </button>
+              <button id="journal-btn" type="button" class="util-icon" title="Diario y transmisiones" aria-label="Abrir diario">
+                <span data-i18n="hud.journal">Diario</span> <kbd id="kbd-journal-btn">J</kbd>
+              </button>
+              <button id="inv-btn" type="button" class="util-icon" title="Inventario" aria-label="Abrir inventario">
+                <span data-i18n="hud.inventory">Mochila</span> <kbd id="kbd-inv-btn">Tab</kbd>
+              </button>
+              <button id="pause-btn" type="button" class="util-icon" title="Pausa [Esc]" aria-label="Abrir pausa">
+                <span data-i18n="hud.pause">Pausa</span> <kbd>Esc</kbd>
+              </button>
+              <button id="mute-btn" type="button" class="util-icon" aria-pressed="false" title="Silenciar audio" aria-label="Silenciar audio">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                  <path class="vol-waves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path>
+                </svg>
+              </button>
+            </div>
+
+            <button id="minimap-card" type="button" class="radar-wrap" hidden aria-label="Abrir mapa táctico" title="Mapa táctico">
+              <canvas id="minimap-canvas" width="144" height="144" aria-label="Minimapa táctico"></canvas>
+              <span id="radar-key-label" class="radar-key" aria-hidden="true">M</span>
+            </button>
+          </div>
+        </header>
+
+        <section id="extract-banner" class="extract-banner" hidden aria-live="polite">
+          <div class="extract-header">
+            <span id="extract-title">EXTRAYENDO</span>
+            <strong id="extract-seconds">3.5s</strong>
+          </div>
+          <progress id="extract-progress" max="100" value="0" aria-label="Progreso de extracción"></progress>
+        </section>
+
+        <section id="action-banner" class="action-banner" hidden aria-live="polite">
+          <span id="action-label">Usando objeto…</span>
+          <progress id="action-progress" max="100" value="0" aria-label="Progreso de acción"></progress>
+        </section>
+
+        <div id="status-feed" class="status-feed" role="status" aria-live="polite"></div>
+
+        <!-- Idea 11 & 22: Subtitles bar (visible even in HUDless mode when enabled!) -->
+        <div id="subtitles-bar" class="subtitles-bar" hidden aria-live="polite"></div>
+
+        <!-- Idea 22: Temporary objective/extraction peek during HUDless mode [O] -->
+        <div id="hud-peek-banner" class="hud-peek-banner" hidden aria-live="polite"></div>
+
+        <!-- Idea 9: Binoculars observation overlay [F] -->
+        <div id="binoc-overlay" class="binoc-overlay" hidden aria-hidden="true">
+          <div class="binoc-reticle"></div>
+          <div id="binoc-readout" class="binoc-readout">PRISMÁTICOS [F] · Apunta con línea de visión para marcar patrullas</div>
+        </div>
+
+        <aside id="radio-card" class="radio-card" hidden aria-live="polite">
+          <div class="radio-head">
+            <span class="radio-wave" aria-hidden="true"><span></span><span></span><span></span></span>
+            <strong id="radio-sender">MARA · CANAL 03:17</strong>
+            <small id="radio-role">Andén 6</small>
+          </div>
+          <p id="radio-text" class="radio-text"></p>
+        </aside>
+
+        <section class="hud-bottom" aria-label="Estado del jugador y armamento">
+          <div class="vitals-minimal">
+            <div class="status-alerts">
+              <span id="bleed-badge" class="alert-chip alert-bleed" hidden>SANGRADO · PULSA [3]</span>
+              <span id="fracture-badge" class="alert-chip alert-bleed" hidden>FRACTURA (-22% VEL.)</span>
+              <span id="painkiller-badge" class="alert-chip alert-boost" hidden>CALMA 45s</span>
+              <span id="weight-badge" class="alert-chip alert-stealth" hidden>CARGA ÁGIL</span>
+              <span id="energy-text" class="alert-chip alert-warn" hidden>ENERGÍA 100%</span>
+              <span id="water-text" class="alert-chip alert-warn" hidden>AGUA 100%</span>
+              <span id="boost-badge" class="alert-chip alert-boost" hidden>IMPULSO 18s</span>
+              <span id="inj-buff-badge" class="alert-chip alert-tactical" hidden>💉 INYECTOR ACTIVO</span>
+              <span id="active-reload-badge" class="alert-chip alert-tactical" hidden>⚡ RECARGA TÁCTICA</span>
+              <span id="stance-badge" class="alert-chip alert-stealth" hidden>SIGILO</span>
+              <span id="cover-badge" class="alert-chip alert-cover" hidden>🛡 A CUBIERTO</span>
+              <span id="unburdened-badge" class="alert-chip alert-boost" hidden>SIN MOCHILA (+22% VEL.)</span>
+              <span id="swim-badge" class="alert-chip alert-stealth" hidden>NADANDO · ARMA GUARDADA</span>
+              <span id="escort-badge" class="alert-chip alert-boost" hidden>ESCOLTA: LINA</span>
+              <span id="secondary-event-badge" class="alert-chip alert-warn" hidden>ALIJO OPCIONAL</span>
+              <span id="speedrun-badge" class="alert-chip alert-warn" hidden>⏱ 00:00.0</span>
+              <span id="practice-badge" class="alert-chip alert-boost" hidden>GALERÍA DE TIRO · ANDÉN 6</span>
+            </div>
+
+            <div class="bars-stack">
+              <div class="hp-line">
+                <span id="hp-text" class="hp-num">100</span>
+                <progress id="hp-bar" class="hud-bar hp-bar" max="100" value="100" aria-label="Salud"></progress>
+                <div class="armor-micro">
+                  <span id="armor-badge" class="armor-chip" title="Chaleco"></span>
+                  <span id="helmet-badge" class="armor-chip" title="Casco"></span>
+                </div>
+              </div>
+              <div class="stamina-line">
+                <progress id="stamina-bar" class="hud-bar stamina-bar" max="100" value="100" aria-label="Estamina"></progress>
+                <span id="dash-badge" class="dash-dot" title="Dash"></span>
+              </div>
+            </div>
+
+            <div id="quickbelt" class="quickbelt" role="group" aria-label="Acceso rápido">
+              <button id="use-bandage-btn" type="button" class="qb-slot" title="Ranura rápida [3]" aria-label="Usar ranura 3">
+                <kbd>3</kbd>
+                <img id="qb-img-bandage" src="" alt="" width="20" height="20" />
+                <span id="cnt-bandage" class="qb-count">0</span>
+              </button>
+              <button id="use-medkit-btn" type="button" class="qb-slot" title="Ranura rápida [4]" aria-label="Usar ranura 4">
+                <kbd>4</kbd>
+                <img id="qb-img-medkit" src="" alt="" width="20" height="20" />
+                <span id="cnt-medkit" class="qb-count">0</span>
+              </button>
+              <button id="use-drink-btn" type="button" class="qb-slot" title="Ranura rápida [5]" aria-label="Usar ranura 5">
+                <kbd>5</kbd>
+                <img id="qb-img-drink" src="" alt="" width="20" height="20" />
+                <span id="cnt-drink" class="qb-count">0</span>
+              </button>
+              <button id="use-injector-btn" type="button" class="qb-slot" title="Inyector rápido [6]" aria-label="Usar inyector">
+                <kbd>6</kbd>
+                <img id="qb-img-injector" src="/assets/icons/injector_storm.png" alt="" width="20" height="20" />
+                <span id="cnt-injector" class="qb-count">0</span>
+              </button>
+              <button id="use-grenade-btn" type="button" class="qb-slot" title="Granada" aria-label="Lanzar granada">
+                <kbd id="kbd-grenade-slot">G</kbd>
+                <img id="qb-img-grenade" src="" alt="" width="20" height="20" />
+                <span id="cnt-grenade" class="qb-count">0</span>
+              </button>
+              <button id="tool-binoc-btn" type="button" class="qb-slot tool-slot" title="Prismáticos [F]" aria-label="Prismáticos">
+                <kbd>F</kbd>
+                <span class="tool-tag">👁</span>
+                <span id="state-binoc" class="qb-count">OBS</span>
+              </button>
+              <button id="tool-decoy-btn" type="button" class="qb-slot tool-slot" title="Señuelo de ruido [T]" aria-label="Señuelo de ruido">
+                <kbd>T</kbd>
+                <span class="tool-tag">⏰</span>
+                <span id="cnt-decoy" class="qb-count">2</span>
+              </button>
+              <button id="tool-ladder-btn" type="button" class="qb-slot tool-slot" title="Escalera portátil [Y]" aria-label="Escalera portátil">
+                <kbd>Y</kbd>
+                <span class="tool-tag">🪜</span>
+                <span id="cnt-ladder" class="qb-count">1</span>
+              </button>
+              <button id="tool-dropbag-btn" type="button" class="qb-slot tool-slot" title="Soltar/Ver mochila [K]" aria-label="Soltar mochila">
+                <kbd>K</kbd>
+                <span class="tool-tag">🎒</span>
+                <span id="state-dropbag" class="qb-count">EQ</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="bunker-hint" class="bunker-whisper">
+            <span><kbd>WASD</kbd> Moverse</span>
+            <span><kbd id="hint-interact-key">E</kbd> Interactuar</span>
+            <span><kbd id="hint-inv-key">Tab</kbd> Taquilla</span>
+            <span><kbd id="hint-journal-key">J</kbd> Diario</span>
+            <span><kbd>Esc</kbd> Pausa</span>
+          </div>
+
+          <div id="weapon-panel" class="weapon-minimal" hidden>
+            <div id="reload-row" class="reload-minimal" hidden>
+              <span>RECARGA</span>
+              <div class="reload-track-wrap">
+                <progress id="reload-bar" class="hud-bar reload-bar" max="100" value="0" aria-label="Progreso de recarga"></progress>
+                <span id="reload-sweet-zone" class="reload-sweet-zone" aria-hidden="true"></span>
+              </div>
+              <kbd id="reload-active-kbd" class="reload-active-kbd">R</kbd>
+            </div>
+
+            <div class="ammo-block">
+              <span id="ammo-mag" class="ammo-mag">13</span>
+              <span class="ammo-sep">/</span>
+              <span id="ammo-reserve" class="ammo-reserve">65</span>
+            </div>
+
+            <div class="weapon-meta-row">
+              <span id="weapon-name" class="weapon-name">Remachadora 9</span>
+              <button id="ap-badge" type="button" class="ap-chip" hidden title="Rotar tipo de munición [B]">AP 10</button>
+              <span id="flashlight-badge" class="util-chip" title="Linterna">L</span>
+            </div>
+
+            <div class="slot-tabs" role="group" aria-label="Ranuras de arma">
+              <button id="slot-1-btn" type="button" class="slot-tab active" data-slot="0">
+                <kbd>1</kbd><span id="slot-1-name">Remachadora 9</span>
+              </button>
+              <button id="slot-2-btn" type="button" class="slot-tab" data-slot="1">
+                <kbd>2</kbd><span id="slot-2-name">Carabina Muelle-47</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ═══ LOADING / SECTOR DEPLOYMENT OVERLAY ═══ -->
+      <div id="loading-screen" class="loading-screen" hidden>
+        <div class="loading-box">
+          <div class="loading-top-row">
+            <progress class="loading-spinner" aria-label="Sincronizando sector"></progress>
+            <span id="loading-kicker" class="loading-kicker">PUERTO JUNCO · ANDÉN 6</span>
+          </div>
+          <h2 id="loading-title">MAREA DE CHATARRA</h2>
+          <p id="loading-brief" class="loading-brief">Sobornando la esclusa, buscando bridas limpias y rezando para que hoy no cobre peaje Salmuera.</p>
+          <div id="loading-tags" class="loading-tags" hidden></div>
+          <p id="loading-status" class="loading-status">Despertando a Teo del sofá…</p>
+          <progress id="loading-bar" class="hud-bar loading-progress" max="100" value="10" aria-label="Progreso de carga"></progress>
+          <aside id="loading-tip" class="loading-tip" aria-live="polite"></aside>
+          <div id="loading-error-actions" class="modal-actions" hidden>
+            <button id="loading-retry-btn" type="button" class="primary-btn">Reintentar</button>
+            <button id="loading-menu-btn" type="button" class="secondary-btn">Volver al menú</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ NATIVE MODAL: LINE-BY-LINE DIALOGUE (Mara / Teo / Nueve) ═══ -->
+      <dialog id="dialogue-modal" class="wide-modal dialogue-modal" aria-labelledby="dialogue-title">
+        <div class="dialogue-head">
+          <h1 id="dialogue-title">Mara · Radio del Andén 6</h1>
+          <span id="dialogue-progress" class="dialogue-progress">1 / 1</span>
+        </div>
+        <div class="dialogue-speaker-row">
+          <span id="dialogue-speaker" class="dialogue-speaker-badge spk-mara">MARA</span>
+          <span id="dialogue-role" class="dialogue-role">Andén 6 · Radio</span>
+        </div>
+        <p id="dialogue-subtitle" class="dialogue-subtitle" aria-live="polite"></p>
+        <div id="dialogue-choices" class="dialogue-choices" hidden></div>
+        <div class="modal-actions dialogue-footer">
+          <button id="dialogue-close-btn" type="button" class="secondary-btn">Cerrar (Esc)</button>
+          <button id="dialogue-next-btn" type="button" class="primary-btn" autofocus>Siguiente [Enter]</button>
+        </div>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: BAJAMAR POWER CONTROL PANEL (Section 3) ═══ -->
+      <dialog id="power-panel-modal" class="wide-modal" aria-labelledby="power-panel-title">
+        <h1 id="power-panel-title">Cuadro Eléctrico de Saldo · Patio de Servicio</h1>
+        <p id="power-panel-desc" class="modal-subtitle">
+          La instalación la montó un primo del concejal en negro y solo aguanta un aparato a la vez o arde todo. La pasarela exterior sigue abierta aunque salten los plomos.
+        </p>
+        <div id="power-panel-options" class="dialogue-choices"></div>
+        <form method="dialog" class="modal-actions">
+          <button value="close" class="secondary-btn" autofocus>Cerrar sin tocar cables (Esc)</button>
+        </form>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: NEW GAME CONFIRMATION ═══ -->
+      <dialog id="newgame-confirm-modal" aria-labelledby="newgame-confirm-title">
+        <h1 id="newgame-confirm-title">¿Mandar tu expediente actual a la trituradora?</h1>
+        <p id="newgame-confirm-desc" class="modal-subtitle">
+          Si empiezas de cero se borra tu progreso guardado como en una auditoría de Don Rodrigo. Tus <strong>Ajustes</strong> se salvan.
+        </p>
+        <form method="dialog" class="modal-actions">
+          <button value="confirm" class="secondary-btn btn-danger-outline">Quemar partida y empezar</button>
+          <button value="cancel" class="primary-btn" autofocus>Abortar, me dio vértigo</button>
+        </form>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: SETTINGS, KEYBINDINGS & EXPORT/IMPORT (Polish #2, #31, #33, #35, #47) ═══ -->
+      <dialog id="settings-modal" closedby="any" class="xl-modal" aria-labelledby="settings-modal-title">
+        <header class="panel-heading">
+          <h1 id="settings-modal-title" data-i18n="settings.title">Ajustes</h1>
+          <form method="dialog">
+            <button value="close" class="panel-close" aria-label="Cerrar" title="Cerrar (Esc)"><kbd>Esc</kbd><span aria-hidden="true">×</span></button>
+          </form>
+        </header>
+        <div id="settings-sections" class="menu-sections">
+          <div class="section-tabs" role="tablist" aria-label="Categorías de ajustes">
+            <button type="button" role="tab" aria-controls="settings-game" data-i18n="settings.tab.game">Partida</button>
+            <button type="button" role="tab" aria-controls="settings-audio" data-i18n="settings.tab.audio">Audio</button>
+            <button type="button" role="tab" aria-controls="settings-display" data-i18n="settings.tab.display">Pantalla</button>
+            <button type="button" role="tab" aria-controls="settings-access" data-i18n="settings.tab.access">Accesibilidad</button>
+            <button type="button" role="tab" aria-controls="settings-keys" data-i18n="settings.tab.keys">Teclas</button>
+            <button type="button" role="tab" aria-controls="settings-save" data-i18n="settings.tab.save">Guardado</button>
+          </div>
+          <div class="modal-scroll-body">
+            <section id="settings-game" class="section-content" role="tabpanel" tabindex="0">
+              <div class="setting-row">
+                <label for="set-difficulty" data-i18n="settings.difficulty">Dificultad de incursión</label>
+                <div class="setting-control">
+                  <select id="set-difficulty">
+                    <option value="explorador">Modo Turista (-28% pupa · Guardia mirando TikTok)</option>
+                    <option value="estandar">Estándar (Puerto Junco tal cual viene de serie)</option>
+                    <option value="veterano">Veterano Quemado (+22% daño · Fracturas · +25% pasta en B)</option>
+                    <option value="furia">Furia Duckov (+48% pupa · Huesos rotos · +50% chatarra)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label for="set-locale" data-i18n="settings.language">Idioma de interfaz</label>
+                <div class="setting-control">
+                  <select id="set-locale">
+                    <option value="es">Español (Original Puerto Junco)</option>
+                    <option value="en">English (UI &amp; HUD)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label for="set-map-mode">Mapa táctico</label>
+                <div class="setting-control">
+                  <select id="set-map-mode">
+                    <option value="toggle">Alternar</option>
+                    <option value="hold">Mantener pulsado</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row setting-check">
+                <label for="set-auto-pause" data-i18n="settings.autoPause">Pausar incursión automáticamente si la ventana pierde el foco</label>
+                <input id="set-auto-pause" type="checkbox" checked />
+              </div>
+            </section>
+            <section id="settings-audio" class="section-content" role="tabpanel" tabindex="0" hidden>
+              <div class="setting-row">
+                <label for="set-master">Volumen general</label>
+                <div class="setting-control">
+                  <input id="set-master" type="range" min="0" max="100" step="1" value="85" />
+                  <output id="set-master-val" for="set-master">85%</output>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label for="set-sfx">Efectos (disparos, pasos, sirena)</label>
+                <div class="setting-control">
+                  <input id="set-sfx" type="range" min="0" max="100" step="1" value="90" />
+                  <output id="set-sfx-val" for="set-sfx">90%</output>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label for="set-music">Ambiente de radio</label>
+                <div class="setting-control">
+                  <input id="set-music" type="range" min="0" max="100" step="1" value="55" />
+                  <output id="set-music-val" for="set-music">55%</output>
+                </div>
+              </div>
+            </section>
+            <section id="settings-display" class="section-content" role="tabpanel" tabindex="0" hidden>
+              <div id="fullscreen-setting" class="setting-row" hidden>
+                <span>Pantalla completa</span>
+                <button id="fullscreen-btn" class="secondary-btn" type="button">Activar</button>
+              </div>
+              <div class="setting-row">
+                <label for="set-quality">Calidad gráfica</label>
+                <div class="setting-control">
+                  <select id="set-quality">
+                    <option value="low">Baja (máximo rendimiento)</option>
+                    <option value="medium">Media (equilibrada)</option>
+                    <option value="high">Alta (sombras y bloom)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label for="set-render-scale">Resolución 3D</label>
+                <div class="setting-control">
+                  <select id="set-render-scale">
+                    <option value="0.65">65 % (Ahorro GPU)</option>
+                    <option value="0.85">85 % (Equilibrada)</option>
+                    <option value="1">100 % (Máxima)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row">
+                <label for="set-ui-scale">Escala de interfaz</label>
+                <div class="setting-control">
+                  <select id="set-ui-scale">
+                    <option value="1">100 % (Estándar)</option>
+                    <option value="1.15">115 % (Grande)</option>
+                    <option value="1.25">125 % (Muy grande)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row setting-check">
+                <label for="set-hudless">Modo sin HUD permanente (alternar con [F2], consultar con [O])</label>
+                <input id="set-hudless" type="checkbox" />
+              </div>
+            </section>
+            <section id="settings-access" class="section-content" role="tabpanel" tabindex="0" hidden>
+              <div class="setting-row">
+                <label for="set-colorblind-mode" data-i18n="settings.colorblind">Paleta accesible (daltonismo)</label>
+                <div class="setting-control">
+                  <select id="set-colorblind-mode">
+                    <option value="none">Estándar (Verde / Rojo)</option>
+                    <option value="deuteranopia">Deuteranopía (Azul / Dorado)</option>
+                    <option value="protanopia">Protanopía (Cian / Ámbar)</option>
+                    <option value="tritanopia">Tritanopía (Magenta / Turquesa)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="setting-row setting-check">
+                <label for="set-reduced-motion">Reducir movimiento de cámara</label>
+                <input id="set-reduced-motion" type="checkbox" />
+              </div>
+              <div class="setting-row setting-check">
+                <label for="set-subtitles">Subtítulos de radio enemiga y avisos sonoros</label>
+                <input id="set-subtitles" type="checkbox" checked />
+              </div>
+              <div class="setting-row setting-check">
+                <label for="set-colorblind-markers">Iconos con formas diferenciadas para enemigos alerta/búsqueda</label>
+                <input id="set-colorblind-markers" type="checkbox" checked />
+              </div>
+            </section>
+            <section id="settings-keys" class="section-content" role="tabpanel" tabindex="0" hidden>
+              <p id="keybind-status" class="modal-subtitle" aria-live="polite">Pulsa una acción y reasigna la tecla antes de echarle la culpa al ratón.</p>
+              <div id="keybinds-grid" class="keybinds-grid"></div>
+              <button id="keybind-reset-btn" type="button" class="secondary-btn section-action">Volver al desorden de serie</button>
+            </section>
+            <section id="settings-save" class="section-content" role="tabpanel" tabindex="0" hidden>
+              <p class="modal-subtitle">Exporta tu partida en JSON por si Don Rodrigo te borra el navegador o llévatela a otro PC sin pagar impuestos.</p>
+              <div class="save-io-box">
+                <div class="save-io-actions">
+                  <button id="save-export-btn" type="button" class="secondary-btn">Exportar JSON</button>
+                  <button id="save-import-btn" type="button" class="secondary-btn">Importar JSON</button>
+                  <input id="save-import-file" type="file" accept=".json,application/json" hidden />
+                </div>
+                <div id="save-import-preview" class="save-import-preview" hidden role="status" aria-live="polite"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: PAUSE ═══ -->
+      <dialog id="pause-modal" aria-labelledby="pause-modal-title">
+        <h1 id="pause-modal-title" data-i18n="pause.title">Pausa</h1>
+        <p id="pause-modal-subtitle" class="modal-subtitle">Andén 6</p>
+        <div class="pause-actions-stack">
+          <button id="pause-resume-btn" type="button" class="primary-btn" autofocus data-i18n="pause.resume">Reanudar</button>
+          <nav class="pause-shortcuts" aria-label="Partida">
+            <button id="pause-map-btn" type="button" class="secondary-btn" data-i18n="pause.map">Mapa</button>
+            <button id="pause-base-btn" type="button" class="secondary-btn" data-i18n="pause.base">Servicios del Andén</button>
+            <button id="pause-inventory-btn" type="button" class="secondary-btn" data-i18n="hud.inventory">Mochila</button>
+            <button id="pause-journal-btn" type="button" class="secondary-btn" data-i18n="hud.journal">Diario</button>
+          </nav>
+          <nav class="pause-shortcuts" aria-label="Opciones">
+            <button id="pause-settings-btn" type="button" class="secondary-btn" data-i18n="pause.settings">Ajustes</button>
+            <button id="pause-controls-btn" type="button" class="secondary-btn" data-i18n="menu.controls">Controles</button>
+          </nav>
+          <button id="pause-menu-btn" type="button" class="secondary-btn" data-i18n="pause.menu">Volver al menú</button>
+        </div>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: ABANDON RAID CONFIRMATION ═══ -->
+      <dialog id="abandon-modal" aria-labelledby="abandon-modal-title">
+        <h1 id="abandon-modal-title">¿Abandonar la incursión?</h1>
+        <p id="abandon-modal-subtitle" class="modal-subtitle">Volverás al Andén 6 tras revisar el informe.</p>
+        <dl id="abandon-impact" class="summary-grid"></dl>
+        <p class="modal-subtitle">Conservarás también la taquilla, el saldo del banco y tus armas base.</p>
+        <form method="dialog" class="modal-actions">
+          <button value="abandon" class="secondary-btn btn-danger-outline">Abandonar incursión</button>
+          <button value="cancel" class="primary-btn" autofocus>Cancelar</button>
+        </form>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: CROSS-TAB CONFLICT ═══ -->
+      <dialog id="conflict-modal" aria-labelledby="conflict-modal-title">
+        <h1 id="conflict-modal-title">Doble contabilidad en otra pestaña</h1>
+        <p id="conflict-modal-desc" class="modal-subtitle">
+          Tienes el juego abierto en otra pestaña intentando duplicar pasta como Don Rodrigo, pillín. ¿Qué versión vale?
+        </p>
+        <form method="dialog" class="modal-actions">
+          <button value="overwrite" class="secondary-btn btn-danger-outline">Mandar esta pestaña</button>
+          <button value="reload" class="primary-btn" autofocus>Cargar la más reciente</button>
+        </form>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: RAID RESULTS SUMMARY ═══ -->
+      <dialog id="raid-modal" class="wide-modal" aria-labelledby="raid-modal-title">
+        <h1 id="raid-modal-title">Parte de incursión</h1>
+        <p id="raid-modal-subtitle" class="modal-subtitle"></p>
+        <div id="raid-report-body" class="modal-scroll-body">
+          <div class="raid-report-columns">
+            <dl id="raid-summary" class="summary-grid"></dl>
+            <div id="raid-loot-list" class="loot-list" hidden></div>
+          </div>
+          <div id="raid-titles-wrap" class="raid-titles-wrap" hidden></div>
+          <div id="raid-coach-panel" class="raid-coach-panel" hidden></div>
+        </div>
+        <div class="modal-actions raid-report-actions">
+          <button id="raid-postcard-btn" type="button" class="secondary-btn" hidden>Postal del Desfalco</button>
+          <form method="dialog" class="raid-report-buttons">
+            <button id="raid-modal-restart-btn" value="prepare" class="secondary-btn">Preparar otra incursión</button>
+            <button id="raid-modal-bunker-btn" value="bunker" class="primary-btn" autofocus>Volver al Andén 6</button>
+          </form>
+        </div>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: DROP BACKPACK PREVIEW (Idea 3) ═══ -->
+      <dialog id="backpack-drop-modal" closedby="any" class="wide-modal" aria-labelledby="bp-drop-title">
+        <h1 id="bp-drop-title">Soltar el petate en mitad del barro</h1>
+        <p class="modal-subtitle">
+          Dejas la mochila marcada en el mapa y corres un <strong>+22 % más rápido</strong> como si vieras a Hacienda, pero ojo que si sales sin recogerla se la quedan los becarios:
+        </p>
+        <div id="bp-drop-preview" class="bp-drop-preview"></div>
+        <form method="dialog" class="modal-actions">
+          <button value="cancel" class="secondary-btn">Cargar con ella</button>
+          <button value="confirm" class="primary-btn" autofocus>Tirar mochila aquí</button>
+        </form>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: EXTRACT WITHOUT BACKPACK WARNING (Idea 3) ═══ -->
+      <dialog id="extract-nobag-modal" aria-labelledby="extract-nobag-title">
+        <h1 id="extract-nobag-title">¡Te dejaste la mochila tirada, campeón!</h1>
+        <div id="extract-nobag-body" class="modal-subtitle"></div>
+        <form method="dialog" class="modal-actions">
+          <button value="back" class="primary-btn" autofocus>Volver a por ella</button>
+          <button value="extract" class="secondary-btn btn-danger-outline">Extraer en pelotas</button>
+        </form>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: GRAFFITI WALL MARKER (Idea 7) ═══ -->
+      <dialog id="graffiti-modal" closedby="any" aria-labelledby="graffiti-title">
+        <h1 id="graffiti-title">Dejar rastro en el muro</h1>
+        <p id="graffiti-subtitle" class="modal-subtitle"></p>
+        <div id="graffiti-choices" class="dialogue-choices"></div>
+        <form method="dialog" class="modal-actions">
+          <button value="cancel" class="secondary-btn" autofocus>Cancelar (Esc)</button>
+        </form>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: ANNEX SERVICE DOOR (Ideas 8 & 12) ═══ -->
+      <dialog id="annex-door-modal" closedby="any" aria-labelledby="annex-door-title">
+        <h1 id="annex-door-title">Puerta de servicio del Anexo Este</h1>
+        <p id="annex-door-subtitle" class="modal-subtitle"></p>
+        <div id="annex-door-choices" class="dialogue-choices"></div>
+        <form method="dialog" class="modal-actions">
+          <button value="cancel" class="secondary-btn" autofocus>Cerrar (Esc)</button>
+        </form>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: EXTRACTION POSTCARD (Idea 30) ═══ -->
+      <dialog id="postcard-modal" closedby="any" class="xl-modal" aria-labelledby="postcard-title">
+        <h1 id="postcard-title">Postal del Desfalco · Puerto Junco</h1>
+        <p class="modal-subtitle">Recuerdo oficial de tu paseo por las esclusas (no válida como justificante en RR. HH.).</p>
+        <div class="postcard-wrap">
+          <canvas id="postcard-canvas" width="960" height="540" aria-label="Vista previa de la postal de extracción"></canvas>
+        </div>
+        <div class="modal-actions">
+          <button id="postcard-back-btn" type="button" class="secondary-btn">Volver al informe</button>
+          <button id="postcard-export-btn" type="button" class="primary-btn" autofocus>Exportar PNG</button>
+        </div>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: INVENTORY / LOOT CONTAINER ═══ -->
+      <dialog id="inventory-modal" closedby="any" class="xl-modal" aria-labelledby="inv-modal-title">
+        <header class="panel-heading">
+          <h1 id="inv-modal-title">Saca y Bienes Sin Declarar</h1>
+          <form method="dialog">
+            <button value="close" class="panel-close" aria-label="Cerrar" title="Cerrar (Esc)"><kbd>Esc</kbd><span aria-hidden="true">×</span></button>
+          </form>
+        </header>
+        <div id="inventory-body" class="modal-scroll-body"></div>
+        <div id="inventory-actions" class="panel-action-dock" hidden></div>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: HIDEOUT STATION ═══ -->
+      <dialog id="station-modal" closedby="any" class="xl-modal" aria-labelledby="station-modal-title">
+        <header class="panel-heading">
+          <h1 id="station-modal-title">Chiringuito de Andén 6</h1>
+          <form method="dialog">
+            <button value="close" class="panel-close" aria-label="Cerrar" title="Cerrar (Esc)"><kbd>Esc</kbd><span aria-hidden="true">×</span></button>
+          </form>
+        </header>
+        <nav id="station-navigation" class="station-navigation" aria-label="Servicios del Andén 6" hidden>
+          <button type="button" data-station="deploy_gate">Despliegue</button>
+          <button type="button" data-station="stash">Taquilla</button>
+          <button type="button" data-station="workbench">Taller</button>
+          <button type="button" data-station="xavier_shop">Comercio</button>
+          <button type="button" data-station="jeff_quests">Contratos</button>
+          <button type="button" data-station="atm_perks">Mejoras</button>
+        </nav>
+        <div id="station-body" class="modal-scroll-body"></div>
+        <div id="station-actions" class="panel-action-dock" hidden></div>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: JOURNAL, HISTORY & RADIO LOG ═══ -->
+      <dialog id="journal-modal" closedby="any" class="wide-modal" aria-labelledby="journal-modal-title">
+        <header class="panel-heading">
+          <h1 id="journal-modal-title">Libreta de Marrones y Archivo</h1>
+          <form method="dialog">
+            <button value="close" class="panel-close" aria-label="Cerrar" title="Cerrar (Esc)"><kbd>Esc</kbd><span aria-hidden="true">×</span></button>
+          </form>
+        </header>
+        <div id="journal-body" class="modal-scroll-body"></div>
+      </dialog>
+
+      <!-- ═══ NATIVE MODAL: TACTICAL FULL MAP (Zoom, Pan, Filters, Legend — Polish #36-#40) ═══ -->
+      <dialog id="map-modal" closedby="any" class="wide-modal" aria-labelledby="map-modal-title">
+        <header class="panel-heading">
+          <h1 id="map-modal-title">Mapa táctico</h1>
+          <form method="dialog">
+            <button value="close" class="panel-close" aria-label="Cerrar" title="Cerrar (Esc)"><kbd>Esc</kbd><span aria-hidden="true">×</span></button>
+          </form>
+        </header>
+        <div class="modal-scroll-body map-content">
+          <div class="fullmap-wrap">
+            <canvas id="fullmap-canvas" width="520" height="520" aria-label="Mapa táctico ampliado"></canvas>
+          </div>
+          <aside class="map-sidebar">
+            <div class="map-zoom-controls" role="group" aria-label="Zoom y posición">
+              <button id="map-zoom-out-btn" type="button" class="small-btn" aria-label="Alejar mapa">−</button>
+              <button id="map-zoom-in-btn" type="button" class="small-btn" aria-label="Acercar mapa">+</button>
+              <button id="map-center-btn" type="button" class="small-btn">Centrar</button>
+            </div>
+            <div class="map-filters" role="group" aria-label="Marcadores visibles">
+              <h2>Marcadores</h2>
+              <label><input id="map-flt-loot" type="checkbox" checked /> Cajas</label>
+              <label><input id="map-flt-enemies" type="checkbox" checked /> Enemigos</label>
+              <label><input id="map-flt-beacons" type="checkbox" checked /> Balizas</label>
+            </div>
+            <ul class="map-legend" aria-label="Leyenda">
+              <li><span aria-hidden="true">●</span> Tu posición</li>
+              <li><span aria-hidden="true">■</span> Objetivo</li>
+              <li><span aria-hidden="true">●</span> Extracción</li>
+              <li><span aria-hidden="true">▲/▼</span> Desnivel</li>
+            </ul>
+          </aside>
+        </div>
+      </dialog>
+
+      <div id="touch-controls" role="group" aria-label="Controles táctiles" hidden>
+        <div class="touch-side">
+          <div class="touch-pair">
+            <button type="button" data-touch-action="sprint" aria-pressed="false">Correr</button>
+            <button type="button" data-touch-action="dash">Esquivar</button>
+          </div>
+          <div id="touch-move" class="touch-stick" aria-hidden="true"><span></span><small>Mover</small></div>
+        </div>
+        <div class="touch-center">
+          <details data-combat-only>
+            <summary>Más</summary>
+            <div class="touch-extra">
+              <button type="button" data-touch-action="ads" aria-pressed="false">Apuntar</button>
+              <button type="button" data-touch-action="crouch" aria-pressed="false">Sigilo</button>
+              <button type="button" data-touch-action="melee">Cuchillo</button>
+              <button type="button" data-touch-action="flashlight">Linterna</button>
+              <button type="button" data-touch-action="mark">Marcar cajón</button>
+            </div>
+          </details>
+          <button type="button" data-touch-action="interact">Interactuar</button>
+        </div>
+        <div class="touch-side touch-combat" data-combat-only>
+          <button type="button" data-touch-action="reload">Recargar</button>
+          <div id="touch-fire" class="touch-stick" aria-hidden="true"><span></span><small>Disparar</small></div>
+        </div>
+      </div>
+
+      <!-- ═══ NATIVE MODAL: CONTROLS & GUIDE ═══ -->
+      <dialog id="help-modal" closedby="any" class="wide-modal" aria-labelledby="help-modal-title">
+        <header class="panel-heading">
+          <h1 id="help-modal-title">Cómo Sobrevivir Sin Seguro Médico</h1>
+          <form method="dialog">
+            <button value="close" class="panel-close" aria-label="Cerrar" title="Cerrar (Esc)"><kbd>Esc</kbd><span aria-hidden="true">×</span></button>
+          </form>
+        </header>
+        <div class="modal-scroll-body"><div id="help-dynamic-grid" class="menu-sections"></div></div>
+      </dialog>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
