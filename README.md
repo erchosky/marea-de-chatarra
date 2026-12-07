@@ -24,6 +24,8 @@ Saqué estas capturas de la compilación local con una partida de prueba. La úl
 - [Diario de encargos](docs/demo/marea-v2-04-diario.webp)
 - [Refugio en móvil emulado](docs/demo/marea-v2-05-movil.webp)
 
+![Recorrido real por el refugio de Andén 6](docs/demo/marea-06-recorrido.gif)
+
 ## Cómo arrancarlo
 
 Desde la carpeta del proyecto:
