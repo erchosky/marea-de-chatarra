@@ -12,6 +12,18 @@ Entras a una zona, investigas, recoges botín, gestionas el inventario y decides
 
 Está hecho con Three.js, TypeScript y Vite. Hay controles de teclado, mando y pantalla táctil, aunque parte de las comprobaciones de móvil y mando se han hecho mediante emulación.
 
+## Cómo se ve jugando
+
+![El refugio de Andén 6](docs/demo/marea-v2-02-refugio.webp)
+
+Saqué estas capturas de la compilación local con una partida de prueba. La última muestra el refugio en horizontal a 864 × 400.
+
+- [Menú de Puerto Junco](docs/demo/marea-v2-01-menu.webp)
+- [Refugio de Andén 6](docs/demo/marea-v2-02-refugio.webp)
+- [Inventario](docs/demo/marea-v2-03-inventario.webp)
+- [Diario de encargos](docs/demo/marea-v2-04-diario.webp)
+- [Refugio en móvil emulado](docs/demo/marea-v2-05-movil.webp)
+
 ## Cómo arrancarlo
 
 Desde la carpeta del proyecto:
