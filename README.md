@@ -2,6 +2,10 @@
 
 La idea de este proyecto es hacer un juego de extracción desde el navegador, con patos y un puerto industrial ficticio como escenario. El juego transcurre en Puerto Junco y tiene su propio refugio, zonas de incursión y una estética propia.
 
+## Por dónde empezaría
+
+Yo empezaría por dar una vuelta al refugio para ubicar el inventario, el mercado y el mapa. Luego haría una incursión corta para probar qué equipo me compensa llevar y qué pasa con lo que recojo al volver. Hay controles táctiles y de mando, con parte de la comprobación hecha mediante emulación.
+
 ## ¿De qué va?
 
 Entras a una zona, investigas, recoges botín, gestionas el inventario y decides cuándo regresar al refugio. Hay un mercado con trueques, mapa, diario, estaciones y equipamiento. La gracia es combinar la parte de explorar y conseguir cosas con el riesgo de perder lo que llevas encima.
